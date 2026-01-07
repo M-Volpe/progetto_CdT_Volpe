@@ -1,0 +1,1673 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<?xml-stylesheet type="text/xsl" href="transform.xsl"?>
+
+<!-- 
+  comandi di validazione (il primo per verificare l'xml e il secondo per verificare l'xml secondo la dtd: Tei P5)
+
+  java -cp .\xerces-2_12_2-xml-schema-1.1\* dom.Counter .\La_Rassegna.xml
+
+  java -cp .\xerces-2_12_2-xml-schema-1.1\* dom.Counter -v .\La_Rassegna.xml
+  
+  -->
+
+<!DOCTYPE TEI SYSTEM "tei_all.dtd">
+<TEI xml:lang="it" xmlns="http://www.tei-c.org/ns/1.0">
+
+    <teiHeader>
+
+        <!-- Descrizione bibliografica -->
+
+        <fileDesc>
+
+            <titleStmt>
+                <title>LA RASSEGNA SETTIMANALE, EDIZIONE DIGITALE CODIFICA TEI.</title>
+                <respStmt>
+                    <resp>Conversione TEI P5 a cura di</resp>
+                    <persName ref="https://github.com/M-Volpe">Marco Volpe</persName>
+                </respStmt>
+                <sponsor>Università di Pisa</sponsor>
+            </titleStmt>
+
+            <publicationStmt>
+                <publisher>Università di Pisa</publisher>
+                <pubPlace>Pisa</pubPlace>
+                <date>2025</date>
+                <availability status="free">
+                    <p>L'edizione digitale è consultabile liberamente su </p>
+                    <p><ref target="https://github.com/M-Volpe/progetto_CdT_Volpe">GitHub</ref></p>
+                </availability>
+            </publicationStmt>
+
+            <notesStmt>
+                <note>L'intera rivista è consultabile <ref target="https://rassegnasettimanale.animi.it">online</ref> in formato digitale</note>
+            </notesStmt>
+
+            <!-- Descrizione della fonte -->
+
+            <sourceDesc>
+
+                <!-- fascicolo 88 -->
+
+                <biblStruct xml:id="issue_88">
+                    <analytic xml:id="Bibl">
+                        <title level="a">Bibliografia (scienze sociali, tecnologia)</title>
+                        <textLang mainLang="it">Italiano</textLang>
+                    </analytic>
+
+                    <monogr>
+                        <title level="j">La Rassegna Settimanale di Politica, Scienze, Lettere ed Arti</title>
+                        <textLang mainLang="it">Italiano</textLang>
+
+                        <respStmt>
+                            <resp>Fondata da</resp>
+                            <name>Leopoldo Franchetti</name>
+                            <name>Sydney Sonnino</name>
+                        </respStmt>
+
+                        <imprint>
+                            <pubPlace>Roma</pubPlace>
+                            <publisher>Casa editrice Barbera</publisher>
+                            <date when="1879-09-7">7 settembre 1879</date>
+                        </imprint>
+
+                        <biblScope unit="volume">4</biblScope>
+                        <biblScope unit="issue">88</biblScope>
+                        <biblScope unit="page" corresp="Bibl">178–179</biblScope>
+                    </monogr>
+                </biblStruct>
+
+                <!-- fascicolo 95 -->
+
+                <biblStruct xml:id="issue_95">
+                    <analytic xml:id="Art_1">
+                        <title level="a">Le sezioni industriali degli istituti tecnici</title>
+                        <textLang mainLang="it">Italiano</textLang>
+                    </analytic>
+
+                    <analytic xml:id="Art_2">
+                        <title level="a">La società siciliana d’economia e il lavoro dei fanciulli</title>
+                        <textLang mainLang="it">Italiano</textLang>
+                    </analytic>
+
+                    <analytic xml:id="Notizie">
+                        <title level="a">Notizie</title>
+                        <textLang mainLang="it">Italiano</textLang>
+                    </analytic>
+
+                    <monogr>
+                        <title level="j">La Rassegna Settimanale di Politica, Scienze, Lettere ed Arti</title>
+                        <textLang mainLang="it">Italiano</textLang>
+
+                        <respStmt>
+                            <resp>Fondata da</resp>
+                            <name>Leopoldo Franchetti</name>
+                            <name>Sydney Sonnino</name>
+                        </respStmt>
+
+                        <imprint>
+                            <pubPlace>Roma</pubPlace>
+                            <publisher>Casa editrice Barbera</publisher>
+                            <date when="1879-10-26">26 ottobre 1879</date>
+                        </imprint>
+
+                        <biblScope unit="volume">4</biblScope>
+                        <biblScope unit="issue">95</biblScope>
+                        <biblScope unit="page" corresp="Art_1">288–289</biblScope>
+                        <biblScope unit="page" corresp="Art_2">278–280</biblScope>
+                        <biblScope unit="page" corresp="Notizie">292</biblScope>
+                    </monogr>
+                </biblStruct>
+            </sourceDesc>
+
+        </fileDesc>
+
+        <encodingDesc>
+
+            <projectDesc>
+                <p>Il testo rispetta le <ref target="https://tei-c.org/release/doc/tei-p5-doc/en/html/index.html">linee guida TEI P5</ref> ed è stato realizzato per il corso di Codifica Di Testi dell'Università di Pisa</p>
+            </projectDesc>
+
+            <samplingDecl>
+                <p>Per la codifica sono stati selezionati due articoli e due entrate dalla sezione Notizie dal fascicolo 95 del volume 4, mentre dal fascicolo 88 dello stesso volume sono state selezionate altre due entrate dalla sezione Bibliografia</p>
+            </samplingDecl>
+
+            <editorialDecl>
+                <normalization>
+                    <p>
+                        Alcune espressioni presenti nel testo originale sono state regolarizzate o modernizzate
+                        <list type="bulleted">
+                            <item><gi>choice</gi>: segnala delle alternative nella codifica</item>
+                            <item><gi>orig</gi>: contiene la forma originale del testo</item>
+                            <item><gi>reg</gi>: contiene la forma regolarizzata</item>
+                            <item><gi>abbr</gi>: contiene un'abbreviazione presente nel testo</item>
+                            <item><gi>expan</gi>: contiene la forma estesa di un'abbreviazione</item>
+                        </list>
+                        Per le espressioni arcaiche o per i termini inusuali, è stato impiegato il tag <gi>distinct</gi>.
+                    </p>
+
+                    <p>
+                        Nell'edizione elettronica le parole a fine riga sono state riportate spezzate
+                        come nell'originale, ma senza lineette di separazione. 
+                    </p>
+                </normalization>
+            </editorialDecl>
+
+        </encodingDesc>
+
+    </teiHeader>
+
+    <facsimile>
+
+        <!--ARTICOLO 1-->
+
+        <surface xml:id="p288" start="#pb288" n="1">
+
+            <graphic url='Vol4-1879-2-S2-F95-14.png' width='1566px' height='2266px' />
+            <zone ulx="166" uly="1286" lrx="822" lry="1363" xml:id="p288_title"/>
+            <zone ulx="159" uly="1360" lrx="824" lry="1494" xml:id="p288_p1"/>
+            <zone ulx="156" uly="1494" lrx="825" lry="1985" xml:id="p288_p2"/>
+            <zone ulx="160" uly="1981" lrx="827" lry="2097" xml:id="p288_p3"/>
+            <zone ulx="835" uly="178" lrx="1496" lry="291" xml:id="p288_p4"/>
+            <zone ulx="834" uly="289" lrx="1500" lry="520" xml:id="p288_p5"/>
+            <zone ulx="835" uly="520" lrx="1506" lry="1205" xml:id="p288_p6"/>
+            <zone ulx="844" uly="1208" lrx="1503" lry="1587" xml:id="p288_p7"/>
+            <zone ulx="844" uly="1590" lrx="1506" lry="2099" xml:id="p288_p8"/>
+
+        </surface>
+
+        <surface xml:id="p289" start="#pb289" n="2">
+
+            <graphic url='Vol4-1879-2-S2-F95-15.png' width='1560px' height='2265px' />
+            <zone ulx="69" uly="184" lrx="751" lry="515" xml:id="p289_p1"/>
+            <zone ulx="72" uly="518" lrx="754" lry="999" xml:id="p289_p2"/>
+            <zone ulx="82" uly="1005" lrx="763" lry="1608" xml:id="p289_p3"/>
+            <zone ulx="86" uly="1612" lrx="771" lry="2094" xml:id="p289_p4"/>
+            <zone ulx="764" uly="181" lrx="1440" lry="596" xml:id="p289_p5"/>
+            <zone ulx="772" uly="608" lrx="1438" lry="948" xml:id="p289_p6"/>
+
+        </surface>
+
+        <!--ARTICOLO 2-->
+
+        <surface xml:id="p278" start="#pb278" n="3">
+
+            <graphic url='Vol4-1879-2-S2-F95-04.png' width='1537.4px' height='2275.4px' />
+            <zone ulx="118" uly="1911" lrx="735" lry="1974" xml:id="p278_title" />
+            <zone ulx="117" uly="1976" lrx="791" lry="2035" xml:id="p278_p1"/>
+            <zone ulx="120" uly="2042" lrx="465" lry="2065" xml:id="p278_bibl"/>
+            <zone ulx="813" uly="150" lrx="1481" lry="356" xml:id="p278_p2"/>
+            <zone ulx="807" uly="359" lrx="1485" lry="864" xml:id="p278_p3"/>
+            <zone ulx="810" uly="866" lrx="1483" lry="983" xml:id="p278_p4"/>
+            <zone ulx="811" uly="984" lrx="1486" lry="1181" xml:id="p278_p5"/>
+            <zone ulx="813" uly="1182" lrx="1481" lry="1612" xml:id="p278_p6"/>
+            <zone ulx="808" uly="1614" lrx="1483" lry="2067" xml:id="p278_p7"/>
+            
+        </surface>
+
+        <surface xml:id="p279" start="#pb279" n="4">
+
+            <graphic url='Vol4-1879-2-S2-F95-05.png' width='1562.4px' height='2277.4px' />
+            <zone ulx="88" uly="171" lrx="763" lry="448" xml:id="p279_p1"/>
+            <zone ulx="89" uly="451" lrx="764" lry="766" xml:id="p279_p2"/>
+            <zone ulx="95" uly="772" lrx="769" lry="2092" xml:id="p279_p3"/>
+            <zone ulx="781" uly="172" lrx="1455" lry="393" xml:id="p279_p4"/>
+            <zone ulx="784" uly="398" lrx="1465" lry="856" xml:id="p279_p5"/>
+            <zone ulx="785" uly="856" lrx="1460" lry="1515" xml:id="p279_p6"/>
+            <zone ulx="787" uly="1518" lrx="1461" lry="2004" xml:id="p279_p7"/>
+            <zone ulx="793" uly="2007" lrx="1466" lry="2089" xml:id="p279_p8"/>
+            
+        </surface>
+
+        <surface xml:id="p280" start="#pb280" n="5">
+
+            <graphic url='Vol4-1879-2-S2-F95-06.png' width='1585.4px' height='2280.4px' />
+            <zone ulx="130" uly="181" lrx="817" lry="672" xml:id="p280_p1"/>
+            
+        </surface>
+
+        <!--BIBLIOGRAFIA E NOTIZIE-->
+
+        <surface xml:id="p178" start="#pb178" n="6">
+
+            <graphic url='Vol4-1879-2-S2-F88-20.png' width='1566px' height='2261px' />
+            <zone ulx="847" uly="802" lrx="1513" lry="831" xml:id="p178_title"/>
+            <zone ulx="848" uly="833" lrx="1515" lry="881" xml:id="p178_bibl"/>
+            <zone ulx="848" uly="886" lrx="1516" lry="1059" xml:id="p178_p1"/>
+            <zone ulx="851" uly="1063" lrx="1513" lry="1579" xml:id="p178_p2"/>
+            <zone ulx="848" uly="1579" lrx="1505" lry="1894" xml:id="p178_p3"/>
+            <zone ulx="844" uly="1894" lrx="1509" lry="2062" xml:id="p178_p4"/>
+            
+        </surface>
+
+        <surface xml:id="p179" start="#pb179" n="7">
+
+            <graphic url='Vol4-1879-2-S2-F88-21.png' width='1550px' height='2250px' />
+            <zone ulx="58" uly="145" lrx="728" lry="434" xml:id="p179_p1"/>
+            <zone ulx="57" uly="436" lrx="729" lry="577" xml:id="p179_p2"/>
+            <zone ulx="65" uly="589" lrx="724" lry="629" xml:id="p179_title"/>
+            <zone ulx="61" uly="626" lrx="733" lry="776" xml:id="p179_bibl"/>
+            <zone ulx="60" uly="778" lrx="736" lry="980" xml:id="p179_p1_2"/>
+            <zone ulx="57" uly="981" lrx="734" lry="1468" xml:id="p179_p2_2"/>
+            <zone ulx="64" uly="1471" lrx="738" lry="2038" xml:id="p179_p3"/>
+            <zone ulx="71" uly="2037" lrx="738" lry="2065" xml:id="p179_p4"/>
+            <zone ulx="745" uly="151" lrx="1426" lry="202" xml:id="p179_p5"/>
+            <zone ulx="748" uly="202" lrx="1428" lry="576" xml:id="p179_p6"/>
+            
+        </surface>
+
+        <surface xml:id="p292" start="#pb292" n="8">
+
+            <graphic url='Vol4-1879-2-S2-F95-18.png' width='1570px' height='2278px' />
+            <zone ulx="865" uly="316" lrx="1515" lry="361" xml:id="p292_title"/>
+            <zone ulx="866" uly="629" lrx="1520" lry="728" xml:id="p292_p1"/>
+            <zone ulx="861" uly="731" lrx="1522" lry="852" xml:id="p292_p2"/>
+            
+        </surface>
+
+    </facsimile>
+
+    <text>
+
+        <body>
+
+            <div type="journal" org="composite">
+                <!-- ARTICOLO 1 -->
+                <div type="article" n="1" xml:lang="it" source="#Art_1">
+                    <milestone unit="page" n="288"/>
+                    <pb n="1" facs="#p288" xml:id="pb288" />
+                        <cb xml:id="c1_288" n="1" corresp="#pb288"/>
+
+                        <head rend="align(center) case(allcaps)" facs="#p288_title" xml:id="pag288_title" corresp="#c1_288">
+                            <lb /> Le sezioni industriali
+                            <lb /> degli istituti tecnici.
+                        </head>
+
+                        <ab facs="#p288_p1" xml:id="pag288_par1" corresp="#c1_288">
+                            <lb/> Ai Direttori.
+                            <lb/> Vi prego di volere accogliere alcune mie osservazioni sui
+                            <lb/> giudizi e sulle proposte formulate nella <title level="j" rend="italic" ref="#La_Rassegna_Settimanale">Rassegna</title> del <date when="1879-09-7">7 set
+                            <lb break="no"/> tembre</date>, sotto il titolo <title level="a" rend="italic" ref="#istruzione_professionale">L'Istruzione professionale e gli Istituti
+                            <lb/> tecnici</title>
+                        </ab>
+
+                        <ab facs="#p288_p2" xml:id="pag288_par2" corresp="#c1_288">
+                            <lb/> Gli istituti tecnici non erano l’oggetto principale di quel
+                            <lb break="no"/> l’articolo. L’<choice><abbr>A.</abbr><expan>Autore</expan></choice> prendeva di mira più particolarmente le se
+                            <lb break="no"/> zioni industriali che fanno parte di alcuni di essi, gli istituti
+                            <lb/> cioè di <placeName type="city" ref="#torino">Torino</placeName>, <placeName type="city" ref="#como">Como</placeName>, <placeName type="city" ref="#udine">Udine</placeName>, <placeName type="city" ref="#livorno">Livorno</placeName> e <placeName type="city" ref="#roma">Roma</placeName>. Le sezioni
+                            <lb/> industriali, osservava egli, non trovarono favore presso il
+                            <lb/> pubblico e il <term ref="#ministero">Ministero</term> deliberò di sospendere la istitu
+                            <lb break="no"/> zione di nuove sezioni simili, fino a tanto che <choice><orig>la esperienza</orig><reg>l’ esperienza</reg></choice>
+                            <lb/> e lo nuove ricerche non abbiano dimostrato qual via, di
+                            <lb break="no"/> versa da quelle finora tentate, convenga seguire. Le cinque
+                            <lb/> sezioni industriali tuttora esistenti o nominate di sopra sono
+                            <lb/> ben lungi dall’essere fiorenti. Questa è grave lacuna del
+                            <lb/> nostro insegnamento tecnico, e noi dobbiamo esserne impen
+                            <lb break="no"/> sieriti per l’avvenire industriale del paese, che ha ingegneri
+                            <lb/> usciti dalle scuole superiori più del numero che <choice><orig><distinct type="archaic">gli bisogna</distinct></orig><reg>necessita</reg></choice>,
+                            <lb/> e difetta assai di maestri e capi d’officina. Dalle sezioni
+                            <lb/> industriali degli istituti tecnici dovrebbero appunto, secondo
+                            <lb/> i criteri dell’<choice><abbr>A.</abbr><expan>Autore</expan></choice>, uscire questi ultimi.
+                        </ab>
+
+                        <ab facs="#p288_p3" xml:id="pag288_par3" corresp="#c1_288">
+                            <lb/> Fin qui io non dissento da lui. Ma mi pare <choice><orig>ch’egli</orig><reg>che egli</reg></choice> si
+                            <lb/> allontani dal vero nell’apprezzare le circostanze che rallen
+                            <lb break="no"/> tano e inceppano lo svolgersi delle scuole industriali in <placeName type="country" ref="#Italia">Ita
+                            <lb break="no"/> lia</placeName>;  sono anzi persuaso che la riforma da lui proposta, in
+                        </ab>
+
+                        <cb xml:id="c2_288" n="2" corresp="#pb288"/>
+
+                        <ab facs="#p288_p4" xml:id="pag288_par4" corresp="#c2_288">
+                            <lb break="no"/> vece di rinvigorirle, le ucciderebbe. Mi sia permesso ricor
+                            <lb break="no"/> dare, in proposito, lo conclusioni dell’esperienza fatta fin qui
+                            <lb /> dappertutto dove si è tentata l’istituzione di scuole indu
+                            <lb break="no"/> striali; eccole:
+                        </ab>
+
+                        <ab facs="#p288_p5" xml:id="pag288_par5" corresp="#c2_288">
+                            <lb /> Se la scuola ha per oggetto un’industria determinata, è
+                            <lb /> necessario <choice><orig>ch’essa</orig><reg>che essa</reg></choice> risieda in luogo ove quell’industria ha
+                            <lb /> raggiunto uno svolgimento notevole, ove è radicata nelle
+                            <lb /> abitudini della popolazione ed è favorita dalle circostanze.
+                            <lb /> A questa famiglia di scuole appartengono quelle dette
+                            <lb /> d’arti e mestieri, delle quali abbiamo alcuni esempi più o
+                            <lb /> meno fiorenti in <placeName type="country" ref="#Italia">Italia</placeName>. La scuola di tessitura aggregata al
+                            <lb break="no"/> l’Istituto tecnico di <placeName type="city" ref="#como">Como</placeName> è del <choice><orig><distinct type="archaic">novero</distinct></orig><reg>gruppo</reg></choice>.
+                        </ab>
+
+                        <ab facs="#p288_p6" xml:id="pag288_par6" corresp="#c2_288">
+                            <lb /> Nelle città assai popolose nelle quali, sebbene non vi sia
+                            <lb /> quella notevolissima produzione industriale che ci fa mera
+                            <lb break="no"/> vigliare in <placeName type="country" ref="#Parigi">Parigi</placeName>, <placeName type="country" ref="#Londra">Londra</placeName>, <placeName type="country" ref="#Berlino">Berlino</placeName> e <placeName type="country" ref="#Vienna">Vienna</placeName>, pure si riscon
+                            <lb break="no"/> trano assai diffusi, e si vede sempre più diffondersi l’uso di
+                            <lb /> congegni meccanici e di prodotti nella preparazione dei quali
+                            <lb /> è intervenuta la chimica; in tali centri tornano accette alle
+                            <lb /> popolazioni scuole industriali a scopo indeterminato, dove i
+                            <lb /> giovani imparano quel tanto di aritmetica, di geometria, di
+                            <lb /> disegno, di meccanica, di fisica e di chimica che giova più o
+                            <lb /> meno a tutte indistintamente le arti. È manifesto che sif
+                            <lb break="no"/> fatte scuole non possono attecchire, se, in una certa misura,
+                            <lb /> abbastanza ampia, esso non si adattano al grado di <choice><orig><distinct type="archaic">coltura</distinct></orig><reg>cultura</reg></choice>
+                            <lb /> e alle abitudini di quelle classi della popolazione dalle quali
+                            <lb /> devono raccogliere i loro frequentatori. Queste classi non
+                            <lb /> sono fra le più agiate, nè fra le più colte; sono anzi, in
+                            <lb /> fatto di agiatezza, e ancor più in fatto di <choice><orig><distinct type="archaic">coltura</distinct></orig><reg>cultura</reg></choice>, al disotto
+                            <lb /> della media; non disposte quindi a valersi di una scuola,
+                            <lb /> se l’istruzione dei giovani vi sia a troppo caro prezzo <choice><orig><distinct type="archaic">pel</distinct></orig><reg>per il</reg></choice>
+                            <lb /> numero d’anni richiede, o se vi trovino <choice><orig><distinct type="rare">soverchi</distinct></orig><reg>eccessivi</reg></choice> intoppi
+                            <lb /> in programmi di <choice><orig><distinct type="archaic">coltura</distinct></orig><reg>cultura</reg></choice> generale più elevati che non lo
+                            <lb /> consentano le abitudini del pensiero e lo consuetudini della
+                            <lb /> vita a cui nelle loro famiglie i giovani sono avvezzi. A
+                            <lb /> quest’ultimo tipo si accosta la sezione industriale dell’Isti
+                            <lb break="no"/> tuto di <placeName type="city" ref="#roma">Roma</placeName>.
+                        </ab>
+
+                        <ab facs="#p288_p7" xml:id="pag288_par7" corresp="#c2_288">
+                            <lb /> Questi sono i criteri coi quali va confrontata la proposta
+                            <lb /> dell’articolo del <date when="1879-09-7">7 settembre</date>, di sostituire al corso di quattro
+                            <lb /> anni delle sezioni industriali presenti, un corso di sei anni. Ma
+                            <lb /> se si considera che, per questa proposta, i giovani, entrati
+                            <lb /> di <num value="15">15</num> o <num value="16">16</num> anni all’Istituto, vi dovrebbero rimanere fino a
+                            <lb /> <num value="21">21</num> o a <num value="22">22</num>, per intraprendere poi, ad un’età sì matura, il
+                            <lb /> tirocinio pratico e in molta parte manuale dell’officina; se
+                            <lb /> si aggiunge che questi allievi verrebbero obbligati a far gli
+                            <lb /> stessi identici studi di <choice><orig><distinct type="archaic">coltura</distinct></orig><reg>cultura</reg></choice> generalo che si richiedono
+                            <lb /> in chi poi intraprende gli studi scientifici delle università
+                            <lb /> e delle scuole superiori e mira ai più alti uffici nell’ordine
+                            <lb /> sociale; se si <choice><orig><distinct type="archaic">pon mente</distinct></orig><reg>presta attenzione</reg></choice> a tutto ciò, mi pare fuor di dubbio
+                            <lb /> che la riforma proposta debba ritenersi disadatta.
+                        </ab>
+
+                        <ab facs="#p288_p8" xml:id="pag288_par8" corresp="#c2_288">
+                            <lb /> Per ottenere che le sezioni industriali degli Istituti tec
+                            <lb break="no"/> nici siano più utili e più frequentate che ora non sono, se
+                            <lb /> non mi sbaglio, converrà procedere a rovescio di quella pro
+                            <lb break="no"/> posta: bisognerà cioè ridurre notevolmente la parte asse
+                            <lb break="no"/> gnata dai programmi ministeriali alla <choice><orig><distinct type="archaic">coltura</distinct></orig><reg>cultura</reg></choice> generale nel
+                            <lb /> loro ordinamento. Io non esiterei a sacrificare, per questo
+                            <lb /> fine, la storia della letteratura e l’etica civile; e se il bi
+                            <lb break="no"/> sogno lo richiedesse, sottrarrei dai programmi della sezione
+                            <lb /> industriale anche la storia e perfino l’economia pubblica e
+                            <lb /> le lingue straniere. Ciò che importa innanzi tutto in si
+                            <lb break="no"/> mili scuole, è di trattenere i giovani per tutto quel tempo
+                            <lb /> che loro bisogna sugli elementi della meccanica, della
+                            <lb /> fisica, della chimica, delle costruzioni. Dalla scuola essi
+                            <lb /> devono uscire con cognizioni chiare e salde dei princi
+                            <lb break="no"/> pii delle scienze che trovano applicazione nelle industrie
+                            <lb /> più diffuse; cou una sufficiente <choice><orig><distinct type="archaic">contezza</distinct></orig><reg>dimestichezza</reg></choice> di manuali, di <choice><orig><distinct type="archaic">for
+                            <lb break="no"/> mole</distinct></orig><reg>formule</reg></choice>, di strumenti; con molta <choice><orig><distinct type="rare">perizia</distinct></orig><reg>esperienza</reg></choice> di manipolazioni e
+                            <lb /> di quella parte del disegno, nella quale i fini dell’arte bella
+                        </ab>
+
+
+                    <milestone unit="page" n="289"/>
+                    <pb n="2" facs="#p289" xml:id="pb289" />
+                        <cb xml:id="c1_289" n="1" corresp="#pb289"/>
+                        <ab facs="#p289_p1" xml:id="pag289_par1" corresp="#c1_289">
+                            <lb /> sono subordinati alla precisione geometrica ed alle ragioni
+                            <lb /> della utilità. Se questi giovani, si badi che parlo delle sole
+                            <lb /> sezioni industriali degli istituti tecnici, non di altre scuole;
+                            <lb /> se questi giovani si troveranno poi impacciati dinnanzi a
+                            <lb /> una <choice><orig><distinct type="archaic">dimanda</distinct></orig><reg>domanda</reg></choice> di storia, o non sapranno interpretare le me
+                            <lb break="no"/> tafore del <persName ref="#Parini">Parini</persName>, o non intenderanno altra lingua che
+                            <lb /> la natìa, o non giungeranno a ben distinguere fra due fa
+                            <lb break="no"/> coltà della mente, la memoria e <choice><orig>la immaginazione</orig><reg>l’immaginazione</reg></choice> ; se tutto
+                            <lb /> ciò accadrà, non ne sarò sgomento, perchè la deficienza
+                            <lb /> delle loro cognizioni mi parrà sempre meno deplorevole di
+                            <lb /> quella degli allievi delle attuali sezioni industriali che sanno
+                            <lb /> troppo poco di troppe cose.
+                        </ab>
+
+                        <ab facs="#p289_p2" xml:id="pag289_par2" corresp="#c1_289">
+                            <lb /> Un’altra avvertenza credo di dover fare. In un paese
+                            <lb /> dove le industrie son nate da poco e appena cominciano
+                            <lb /> a svolgersi ; in un paese dove le scuole industriali, qua
+                            <lb break="no"/> lunque <choice><orig><distinct type="archaic">torma</distinct></orig><reg>organizzazione</reg></choice> abbiano, sono istituzioni affatto nuove; dove
+                            <lb /> finora si mandarono i ragazzi a scuola per farne dei
+                            <lb /> dottori o degli avvocati o degli impiegati, e le nuove
+                            <lb /> scuole hanno perciò a lottare con abitudini <choice><orig><distinct type="rare">inveterate</distinct></orig><reg>consolidate</reg></choice>;
+                            <lb /> in questo paese bisogna dar tempo ql tempo e atten
+                            <lb break="no"/> dere, pazienti e fermi nel nostro proposito, che lo svol
+                            <lb break="no"/> gersi dei fatti produca necessariamente i suoi frutti. Una
+                            <lb /> scuola <choice><orig><distinct type="archaic">pei</distinct></orig><reg>per i</reg></choice> giovani che diverranno maestri e direttori d’of
+                            <lb break="no"/> ficina, non può trovare, oggi, a <placeName type="city" ref="#roma">Roma</placeName> molti scolari; ma se
+                            <lb /> ci studiamo di farla buona, per quanto le circostanze lo
+                            <lb /> permettano, e se la teniamo più che si può vicina alle classi
+                            <lb /> che devono profittarne; e se, dopo aver fatto tutto ciò, sa
+                            <lb /> premo attendere con calma, io non ho dubbio che il tempo
+                            <lb /> ci darà ragione.
+                        </ab>
+
+                        <ab facs="#p289_p3" xml:id="pag289_par3" corresp="#c1_289">
+                            <lb /> Ma la sezione industriale modificata nel modo da me
+                            <lb /> indicato, rompe il quadro dell’ordinamento attuale degli
+                            <lb /> istituti tecnici. I suoi programmi, i suoi corsi, i suoi eser
+                            <lb break="no"/> cizi ne son mutati; divergono da quelli delle altre sezioni,
+                            <lb /> <choice><orig><distinct type="archaic">colle</distinct></orig><reg>con le</reg></choice> quali <unclear>essa</unclear> ha vita comune nello stesso istituto, assai
+                            <lb /> più che non abbiano fatto finora. Il professore di lettere
+                            <lb /> non fa più le stesse lezioni a tutti gli scolari dell’isti
+                            <lb break="no"/> tuto; così accade del professore di storia e di quello di etica;
+                            <lb /> molto probabilmente converrà comporre programmi spe
+                            <lb break="no"/> ciali di matematiche, di fisica, di chimica per la sezione
+                            <lb /> industriale, diversi da quelli delle altre sezioni; invece di
+                            <lb /> andar confusa con esse per due anni, di distinguersi ap
+                            <lb break="no"/> pena da loro nel terzo anno e di assumere carattere e fiso
+                            <lb break="no"/> nomia propria nel quarto, quando sta per <choice><orig><distinct type="archaic">conchiudere</distinct></orig><reg>concludere</reg></choice>, av
+                            <lb break="no"/> verrà che la nuova sezione industriale se ne stacchi quasi
+                            <lb /> interamente e abbia vita propria e indirizzo proprio, dopo
+                            <lb /> un solo anno. Avverso, come ho imparato ad essere, al mu
+                            <lb break="no"/> tar troppo frequente degli ordini scolastici, non insisterei
+                            <lb /> su questi miei concetti, se non fossi convinto che, per trarre
+                            <lb /> le nostre scuole industriali dalle gravi difficoltà in cui sono,
+                            <lb /> bisogna battere questa via.
+                        </ab>
+
+                        <ab facs="#p289_p4" xml:id="pag289_par4" corresp="#c1_289">
+                            <lb /> Questo mio modo di vedere mi trae a dire una parola
+                            <lb /> sull’apprezzamento che l’articolo della <title level="j" rend="italic" ref="#La_Rassegna_Settimanale">Rassegna</title> ha fatto
+                            <lb /> dell’ordinamento generale degl’istituti Tecnici. Non è la
+                            <lb /> sola sezione industriale che, per trovare il proprio assetto,
+                            <lb /> ha bisogno di staccarsi dalle altre e di avere libertà di
+                            <lb /> movimenti ; la sezione di <term ref="#Agrimensura">agrimensura</term> e quella di commer
+                            <lb break="no"/> cio soffrono del pari dell’essere troppo strettamente vinco
+                            <lb break="no"/> late fra loro e alla sezione fisico-matematica. Quest’ultima
+                            <lb /> poi che dovrebbe elevarsi a molto maggiore altezza di
+                            <lb /> <choice><orig><distinct type="archaic">coltura</distinct></orig><reg>cultura</reg></choice> generale che non convenga alle altre, è talmente in
+                            <lb break="no"/> ceppata dai molti corsi che ha comuni con esse, da rima
+                            <lb break="no"/> nere molto al disotto dello scopo per cui fu istituita. Gli studi
+                            <lb /> generali dovrebbero svolgersi ampiamente ed esser tutto
+                            <lb /> nella sezione fisico-matematica, tanto da metterla in grado di
+                            <lb /> gareggiare, sebbene costituita di elementi in molta parte
+                            <lb /> diversi, coi licei; ma, <choice><orig><distinct type="rare">impaniati</distinct></orig><reg>in difficoltà</reg></choice> come sono, dai bisogni con
+                            <lb break="no"/> fusi di un uditorio misto di futuri ingegneri, <term ref="#Agrimensori">agrimensori</term>,
+                        </ab>
+
+                        <cb xml:id="c2_289" n="2" corresp="#pb289"/>
+
+                        <ab facs="#p289_p5" xml:id="pag289_par5" corresp="#c2_289">
+                            <lb /> contabili, commessi di negozio, maestri d’officina, disegna
+                            <lb break="no"/> tori, manifatturieri, gli studi generali non trovano mezzo di
+                            <lb /> staccarsi da terra e di elevarsi a considerare le cose dall’alto.
+                            <lb /> Nel linguaggio d’altri tempi <choice><orig><distinct type="rare">solevasi</distinct></orig><reg>era solito</reg></choice> dire che l’istruzione mez
+                            <lb break="no"/> zana, per ben preparare i giovani ai corsi universitari, do
+                            <lb break="no"/> veva famigliarizzarli <choice><orig>col pensiero filosofico</orig><reg>con il pensiero filosofico</reg></choice> e <choice><orig>coi concetti</orig><reg>con i concetti</reg></choice> del
+                            <lb /> bello ideale; ora si usa dire che nei licei (noi aggiungiamo
+                            <lb /> nelle sezioni fisico-matematiche) le menti dei giovani s’hanno
+                            <lb /> a sollevare fino alle alte sintesi della scienza, e ad addestrare
+                            <lb /> perchè discernano, fra gli impulsi della natura, quelli onde
+                            <lb /> insieme la specie e l’individuo si perfezionano. Son mutate le
+                            <lb /> parole; ma, dal nostro punto di vista, la cosa è la stessa, e
+                            <lb /> la mèta e l’indole dell’istruzione che prepara agli studi su
+                            <lb break="no"/> periori, se non più alte e meglio determinate di prima, certo
+                            <lb /> non lo sono meno.
+                        </ab>
+
+                        <ab facs="#p289_p6" xml:id="pag289_par6" corresp="#c2_289">
+                            <lb /> Dopo aver mosso all’ordinamento gonerale degli Istituti
+                            <lb /> tecnici questo grave appunto dell’impaccio grandissimo che
+                            <lb /> ciascuna sezione fa alle altre, non può recar meraviglia che
+                            <lb /> io non sappia consentire nel giudizio favorevole che ne fa la
+                            <lb /> <title level="j" rend="italic" ref="#La_Rassegna_Settimanale">Rassegna</title> del <date when="1879-09-7">7 settembre</date>. Ma questo mio dissenso non toglie
+                            <lb /> che io sia frai primi a tenere in alto pregio gli egregi lavori
+                            <lb /> che uomini notevolissimi fra noi in questi ultimi <num value="15">15</num> anni hanno
+                            <lb /> fatto sull’istruzione professionale. Per questi lavori essa ha
+                            <lb /> ora superata la prima o più difficile fase della sua esi
+                            <lb break="no"/> stenza, e son reso assai più agevoli le riforme che ne assi
+                            <lb break="no"/> cureranno l’efficacia e la prosperità avvenire.
+                            <lb/>
+                            <seg rend="align(right) italic">
+                                <choice><abbr>Dev.</abbr><expan>Devotamente</expan></choice> <persName ref="#Rodriguez" rend="case(allcaps)">F. Rodriguez</persName>.
+                            </seg>
+                        </ab>
+                </div>
+
+                <!-- ARTICOLO 2 -->
+
+                <div type="article" n="2" xml:lang="it" source="#Art_2">
+                    <milestone unit="page" n="278"/>
+                    <pb n="1" facs="#p278" xml:id="pb278" />
+                        <cb xml:id="cb1_278" n="1" corresp="#pb278"/>
+
+                        <head rend="align(center) case(allcaps)" facs="#p278_title" xml:id="pag278_title" corresp="#cb1_278">
+                            <lb />La società siciliana d’economia
+                            <lb/> <hi rend="smallcaps">e il lavoro dei fanciulli</hi>
+                        </head>
+
+                        <ab facs="#p278_p1" xml:id="pag278_par1" corresp="#cb1_278">
+                            <lb /> Abbiamo dato nella <title level="j" rend="italic" ref="#La_Rassegna_Settimanale">Rassegna</title><ref type="bibliog" target="#pag278_bibl" >*</ref> un ragguaglio esatto ed
+                            <lb /> imparziale della relazione del <choice><abbr>prof.</abbr><expan>professore</expan></choice> <persName ref="#Mantero">Mantero</persName> alla <orgName ref="#Societa_Siciliana" xml:id="org_start">Società</orgName>
+                        </ab>
+
+                        <ab type="bibliography" facs="#p278_bibl" xml:id="pag278_bibl" corresp="#cb1_278">
+                            <lb /> *<choice><abbr>V.</abbr><expan>Vedi</expan></choice><title level="j" ref="#La_Rassegna_Settimanale">Rassegna</title>,<choice><abbr>n.</abbr><expan>numero</expan></choice><num value="94">94</num>, copertina.
+                        </ab>
+
+                        <cb xml:id="cb2_278" n="2" corresp="#pb278"/>
+
+                        <ab facs="#p278_p2" xml:id="pag278_par2" corresp="#cb2_278">
+                            <lb /> <orgName ref="#Societa_Siciliana" sameAs="#org_start">Siciliana di Economia Politica</orgName>, sul progetto di legge intorno
+                            <lb /> al lavoro dei fanciulli nelle miniere e nelle fabbriche. Ed
+                            <lb /> annunciando come la <orgName ref="#Societa_Siciliana">Società</orgName> stessa avesse accettato le con
+                            <lb break="no"/> clusioni della relazione, abbiamo fatto le riserve più espli
+                            <lb break="no"/> cite del nostro giudizio. <choice><orig><distinct type="archaic">ci tarda</distinct></orig><reg>non vediamo l'ora</reg></choice> di sciogliere queste ri
+                            <lb break="no"/> serve, e non farà meraviglia ai nostri lettori se noi com 
+                            <lb break="no"/> battiamo quelle conclusioni in ogni loro parte.
+                        </ab>
+
+                        <ab facs="#p278_p3" xml:id="pag278_par3" corresp="#cb2_278">
+                            <lb /> Però ci piace osservare che la relazione <persName ref="#Mantero">Mantero</persName> non
+                            <lb /> tocca punto la questione giuridica. Lo <orgName ref="#Stato">Stato</orgName> ha esso un
+                            <lb /> diritto di tutela sul fanciullo <choice><orig><distinct type="rare">dirimpetto</distinct></orig><reg>di fronte</reg></choice> all’<choice><orig><distinct type="rare">intraprenditore</distinct></orig><reg>imprenditore</reg></choice>
+                            <lb /> d’industrie non solo, ma anche <choice><orig><distinct type="rare">dirimpetto</distinct></orig><reg>di fronte</reg></choice> al padre? Di
+                            <lb /> una tutela analoga abbiamo nel codice civile e penale esempi
+                            <lb /> non rari, ma non vi troviamo nulla che precisamente ri
+                            <lb break="no"/> guardi il lavoro, <choice><orig><distinct type="archaic">donde</distinct></orig><reg>dove</reg></choice> la convenienza di una legge spe
+                            <lb break="no"/> ciale. Il silenzio del <choice><abbr>prof.</abbr><expan>professore</expan></choice> <persName ref="#Mantero">Mantero</persName> ci persuade che egli non
+                            <lb /> ha contro di ciò alcuna obbiezione di massima. E invero
+                            <lb/>  il più illustre fra i difensori della tesi favorita della <orgName ref="#Societa_Siciliana">Società
+                            <lb/>  Siciliana</orgName>, il <persName ref="#Frère-Orban">Frère-Orban</persName>, parlando del lavoro dei fanciulli
+                            <lb /> diceva non potersi negare allo Stato <choice><orig>lo</orig><reg>l’</reg></choice> esercitare un diritto
+                            <lb /> di tutela su di esso quando sia necessario. Se un padre
+                            <lb /> ignorante o <choice><orig><distinct type="rare">cupido o snaturato</distinct></orig><reg>avido o crudele</reg></choice> costringe il <choice><orig><distinct type="archaic">figliuolo</distinct></orig><reg>figliolo</reg></choice> non
+                            <lb /> <choice><orig>ancor</orig><reg>ancora</reg></choice> ben formato a <choice><orig>sostener</orig><reg>sostenere</reg></choice> fatiche o fare opere che im
+                            <lb break="no"/> pediscano lo svolgere delle sue membra, o l’aprirsi del suo
+                            <lb /> animo; che lo debilitino o lo corrompano, noi diciamo che
+                            <lb /> lo Stato ha non solo il diritto ma il dovere d’intervenire.
+                        </ab>
+
+                        <ab facs="#p278_p4" xml:id="pag278_par4" corresp="#cb2_278">
+                            <lb /> Presupponiamo di essere tutti d’accordo su questo punto,
+                            <lb /> e passiamo ad esaminare se questa necessità d’intervenire
+                            <lb /> trovi giustamente suo luogo nella società moderna, e par
+                            <lb break="no"/> ticolarmente in <placeName ref="#Italia">Italia</placeName>.
+                        </ab>
+
+                        <ab facs="#p278_p5" xml:id="pag278_par5" corresp="#cb2_278">
+                            <lb /> Qui il <choice><abbr>prof.</abbr><expan>professore</expan></choice><persName ref="#Mantero">Mantero</persName> mette innanzi tre punti contro la
+                            <lb /> necessità della legge: <num value="1">1°</num> non esistono i mali ai quali si
+                            <lb /> pretende rimediare; <num value="2">2°</num> nè, a dir vero, possono neppur esi
+                            <lb /> stere altro che per eccezioni singolarissime e transitoriamente,
+                            <lb /> ponendovi riparo di per sè le naturali leggi <choice><orig>della</orig><reg>dell'</reg></choice>economia;
+                            <lb /> <num value="3">3°</num> se pure i mali esistessero, il rimedio che vorreste ap
+                            <lb break="no"/> prestarvi è inefficace quando non peggiora il male.
+                        </ab>
+
+                        <ab facs="#p278_p6" xml:id="pag278_par6" corresp="#cb2_278">
+                            <lb /> Ci sia lecito cominciare dal secondo punto, perchè se i
+                            <lb /> deplorati mali veramente non potessero esistere altro che
+                            <lb /> per eccezione singolarissima e transitoriamente, sarebbe inu
+                            <lb break="no"/> tile procedere più oltre nella ricerca. È questa la tesi della
+                            <lb /> scuola che s’intitola ortodossa in economia pubblica e che
+                            <lb /> pone per canone inconcusso che l’opera economica di cia
+                            <lb break="no"/> scun uomo governata dal suo interesse individuale, con
+                            <lb break="no"/> duce all’armonia degli interessi di tutti gli uomini, e al
+                            <lb /> bene della società. Ora questa proposizione noi non pos
+                            <lb break="no"/> siamo accettarla. Dubitiamo che vi siano dei casi e non ra
+                            <lb break="no"/> rissimi, in cui l’interesse, sia pure bene inteso, di un uomo si
+                            <lb /> trova in conflitto permanente con quello di altri uomini. Ci
+                            <lb /> sembra frequente il caso che l’ignoranza e la passione non
+                            <lb /> permettano all’uomo di ben discernere il suo proprio in
+                            <lb /> teresse.
+                        </ab>
+
+                        <ab facs="#p278_p7" xml:id="pag278_par7" corresp="#cb2_278">
+                            <lb /> Quindi, per venire al subbietto presente, e alle argo
+                            <lb break="no"/> mentazioni del <choice><abbr>prof.</abbr><expan>professore</expan></choice><persName ref="#Mantero">Mantero</persName> relative in genere al lavoro
+                            <lb /> dei ragazzi negli opificii, o più specialmente nelle miniere
+                            <lb /> di zolfo della <placeName ref="#Sicilia">Sicilia</placeName> cioè: che il padre non ha interesse di
+                            <lb /> rovinare la salute del <choice><orig><distinct type="archaic">figliuolo</distinct></orig><reg>figliolo</reg></choice>, ma al contrario di rinvi
+                            <lb break="no"/> gorirla per trarne maggiori lucri nell’avvenire; che il
+                            <lb /> picconiere non ha neppur egli alcun interesse a premere il
+                            <lb /> ragazzo al lavoro, perchè lo paga a gerla di minerale cioè
+                            <lb /> a fattura; che il ragazzo stesso è perfettamente libero, che
+                            <lb /> sa valutare le proprie forze, che si riposa ogni qual volta
+                            <lb /> si sente stanco; che insomma il tornaconto stesso impedi
+                            <lb break="no"/> sce al padre, all’ <choice><orig><distinct type="rare">intraprenditoro</distinct></orig><reg>imprenditore</reg></choice>, al ragazzo di abusare
+                            <lb /> delle forzo sue, perchè non sarebbero più utilizzate, o non
+                            <lb /> più tanto quanto si richiede, in appresso: tutte queste ar 
+                            <lb break="no"/> gomentazioni a <hi rend="italic">priori</hi> non ci <choice><orig><distinct type="archaic">commovono</distinct></orig><reg>commuovono</reg></choice>. <choice><orig><distinct type="archaic">Imperocchè</distinct></orig><reg>Per il fatto che</reg></choice>, non
+                            <lb /> <choice><orig><distinct type="archaic">veggiamo</distinct></orig><reg>vediamo</reg></choice> noi nella vita ordinaria, quanti preferiscono un
+                        </ab>
+
+                    <milestone unit="page" n="279"/>
+                    <pb n="2" facs="#p279" xml:id="pb279" />
+                        <cb xml:id="cb1_279" n="1" corresp="#pb279"/>
+
+                        <ab facs="#p279_p1" xml:id="pag279_par1" corresp="#cb1_279">
+                            <lb /> utile piccolo immediato e momentaneo, anzichè uno maggiore
+                            <lb /> e più serio e più durevole, ma remoto e sopratutto se per
+                            <lb /> l’indugio <choice><orig><distinct type="archaic">dee</distinct></orig><reg>deve</reg></choice> costare qualche <choice><orig><distinct type="archaic">sacrifizio</distinct></orig><reg>sacrificio</reg></choice>? Quanti padri, quanti
+                            <lb /> tutori, quanti <choice><orig><distinct type="rare">intraprenditori</distinct></orig><reg>imprenditori</reg></choice> non hanno riguardo che al
+                            <lb /> loro beneficio presente, e non pensano neppur per ombra
+                            <lb /> a ciò che avverrà poi <choice><orig><distinct type="archaic">de’</distinct></orig><reg>dei</reg></choice> figli, dei pupilli, degli operai? E
+                            <lb /> il ragazzo spaurito, debole, senza difesa, come potrà resistere
+                            <lb /> a chi lo sforza a lavori eccessivi? E come sa che ciò gli
+                            <lb /> impedisce di crescere e di svolgere le proprie facoltà intel
+                            <lb break="no"/> lettive e morali?
+                        </ab>
+
+                        <ab facs="#p279_p2" xml:id="pag279_par2" corresp="#cb1_279">
+                            <lb /> Ma lasciando la questione generale, e venendo al fatto,
+                            <lb /> a noi pare che l’abuso <choice><orig><distinct type="archaic">de’</distinct></orig><reg>dei</reg></choice>ragazzi nelle industrie sia rico
+                            <lb break="no"/> nosciuto in tutta quanta l’<placeName ref="#Europa">Europa</placeName> moderna e più nelle na
+                            <lb break="no"/> zioni più industriali. <q who="#Mantero">Che cosa prova</q>, dice il <choice><abbr>prof.</abbr><expan>professore</expan></choice> <persName ref="#Mantero">Mantero</persName>,
+                            <lb /> <q who="#Mantero"> la lunga e noiosa filza di leggi che in <num value="78">78</num> anni si è snocciolata in
+                            <lb /> Inghilterra sul capo di migliaia di piccoli operai?</q> Prova, ri
+                            <lb break="no"/> spondiamo, che il male esiste, che si sente la vergogna di la
+                            <lb break="no"/> sciarlo diffondere, la necessità di ripararvi, e che governo
+                            <lb /> e assemblee legislative, hanno concordemente operato a tal
+                            <lb /> fine, ed ogni qualvolta trovarono difficoltà alla esecuzione
+                            <lb /> della legge, la emendarono.
+                        </ab>
+
+                        <ab facs="#p279_p3" xml:id="pag279_par3" corresp="#cb1_279">
+                            <lb /> Ma l’<placeName ref="#Italia">Italia</placeName>, soggiunge il relatore, non ha grandi indu
+                            <lb break="no"/> strie, o manca la <choice><orig><distinct type="archaic">cagione</distinct></orig><reg>causa</reg></choice> dell’abuso che si vuol colpire;
+                            <lb /> aspettiamo che la grande industria vi sia, e con essa il
+                            <lb /> male deplorato, e sarà allora tempo di pensarci. Consen
+                            <lb break="no"/> tiamo che dove è minore l’industria, minore sia questo in
+                            <lb break="no"/> conveniente: ma che esso esista in <placeName ref="#Italia">Italia</placeName> risulta dall’Inchie
+                            <lb break="no"/> sta industriale, e da molte pubblicazioni autorevoli sull’ar
+                            <lb break="no"/> gomento. Quindi si vede che, per citare un solo esempio,
+                            <lb /> nella provincia di <placeName ref="#como">Como</placeName> agli incannatoi di seta sono im
+                            <lb break="no"/> piegate bambine di sei anni, ed anche di cinque anni, che
+                            <lb /> il numero dei fanciulli impiegati negli opifici in quella sola
+                            <lb /> provincia, di età inferiore ai nove anni, toccava quasi i due
+                            <lb break="no"/> mila, e fra nove e dodici anni quasi ottomila. La stessa
+                            <lb /> indagine del Ministro di agricoltura e commercio nel <date when="1877">1877</date>,
+                            <lb /> <choice><orig><distinct type="archaic">benchè</distinct></orig><reg>benché</reg></choice> istituita con una idea preconcetta analoga a quella
+                            <lb /> del <persName ref="#Mantero">Mantero</persName>, <choice><orig><distinct type="archaic">benchè</distinct></orig><reg>benché</reg></choice> formulata in quesiti e <choice><orig><distinct type="archaic">interrogatorii</distinct></orig><reg>interrogatori</reg></choice>
+                            <lb /> da non poterne trarre alcun risultato efficace, pure mise
+                            <lb /> in chiara luce questo fatto, che negli <choice><orig><distinct type="archaic">opificii</distinct></orig><reg>opifici</reg></choice> l’orario era
+                            <lb /> eguale per tutti, uomini, donni, fanciulle; e questo orario
+                            <lb /> per lo più di <num value="10">10</num> a <num value="12">12</num> ore saliva in alcuni casi a <num value="15">15</num> o <num value="16">16</num>
+                            <lb /> ore. Questo fatto per sé solo basta a <choice><orig><distinct type="archaic">denunziare</distinct></orig><reg>denunciare</reg></choice> un abuso
+                            <lb /> gravissimo. Che se passiamo dalla ricerca generale a quella
+                            <lb /> più speciale dei ragazzi impiegati nelle miniere di <placeName ref="#Sicilia">Sicilia</placeName>,
+                            <lb /> come mai può negarsi ciò di che abbondano testimo
+                            <lb break="no"/> nianze e che ciascuno può vedere ogni giorno coi suoi
+                            <lb /> propri occhi? Ne appelliamo alla stessa relazione del <persName ref="#Parodi">Parodi</persName>
+                            <lb /> citata con lode. L’Inchiesta parlamentare del <date when="1876">1876</date> aveva
+                            <lb /> altro scopo; nondimeno non potè astenersi dal parlarne
+                            <lb /> con voce pietosa, e sebbene ponesse il problema in quanto
+                            <lb /> ai maschi lasciando al legislatore il risolverlo, pure par
+                            <lb break="no"/> lando delle fanciulle che si adoperano in alcune miniere
+                            <lb /> esclamò: <q who="#Parodi" rend="italic"> Almeno a queste si pensi, e si trovi modo senz'altro
+                            <lb/>d'impedire che sciupino prematuramente le forze del corpo e la
+                            <lb/>delicatezza dell'animo.</q> Raramente, dice il <persName ref="#Mantero">Mantero</persName>, vengono                              
+                            <lb /> impiegati fanciulli al di sotto dei <num value="10">10</num> anni, o donne; ed
+                            <lb /> unicamente nei lavori di accatastamento che si fanno allo
+                            <lb /> scoperto. Ora i direttori di questo giornale hanno veduto
+                            <lb /> essi medesimi, e non come caso eccezionale, dei piccoli ra
+                            <lb break="no"/> gazzi fra gli otto e undici anni scendere nelle miniere per
+                            <lb /> <num value="50">50</num>, <num value="80">80</num> e perfino <num value="100">100</num> metri, e arrampicarsi faticosamente
+                            <lb /> su per l’erta dirupata portando in testa pesi da <num value="25">25</num> a <num value="30">30</num>
+                            <lb /> chilogrammi, e giungere trafelati all’aperto, e dopo breve
+                            <lb /> sosta ridiscendere e in media <num value="29">29</num> volte al giorno que
+                            <lb break="no"/> sto lavoro immane per le forze loro. Nè si trascuri la
+                            <lb /> differenza grandissima di temperatura che è dal fondo
+                            <lb /> della miniera all’esterno, nè le arie mefitiche che da quel
+                        </ab>
+
+                        <cb xml:id="cb2_279" n="2" corresp="#pb279"/>
+
+                        <ab facs="#p279_p4" xml:id="pag279_par4" corresp="#cb2_279">
+                            <lb /> fondo esalano. Il relatore non può disconoscere quest’ultimo
+                            <lb /> fatto, ma cerca di attenuarlo, dicendo che il peso specifico
+                            <lb /> dell’acido solforico lo fa accumulare in basso lasciando li
+                            <lb break="no"/> bera la respirazione nell’alto, che l’idrogeno carbonato vi
+                            <lb /> è in piccola quantità, e spazzato via da un sistema di
+                            <lb /> ventilazione. Quante sottigliezze, quanti sforzi per ricoprire
+                            <lb /> la verità! I inali ci sono anche in <placeName ref="#Italia">Italia</placeName>, ci sono anche nelle
+                            <lb /> miniere di <placeName ref="#Sicilia">Sicilia</placeName>, e richieggono un rimedio.
+                        </ab>
+
+                        <ab facs="#p279_p5" xml:id="pag279_par5" corresp="#cb2_279">
+                            <lb /> ed eccoci al terzo punto, cioè che ogni legge è ineffi
+                            <lb break="no"/> cace, perchè i fanciulli respinti dalle grandi manifatture si
+                            <lb /> ritirano nelle piccole, che inseguiti anche in queste, trovano
+                            <lb /> finalmente salvezza nelle industrie domestiche dove nessuno
+                            <lb /> può rintracciarli. E' <choice><orig><distinct type="archaic">adunque</distinct></orig><reg>dunque</reg></choice> la tutela <hi rend="italic"> d'impossibile attuazione,
+                            <lb /> rovinosa per le industrie, affamante per i fanciulli, questi nuovi
+                            <lb /> proscritti del secolo <num value="19">XIX</num> da un onesto e libero travaglio rimu
+                            <lb break="no"/> neratore</hi>. Ma se questi due ultimi effetti si manifestano, non
+                            <lb /> è dunque vero che la tutela sia d’impossibile attuazione.
+                            <lb /> Resterà di certo qualche abuso, ma nella maggior parte dei
+                            <lb /> casi si otterrà un risultato utile, so non completo, ed è que
+                            <lb break="no"/> sto ciò che <choice><orig><distinct type="archaic">apparisce</distinct></orig><reg>appare</reg></choice> dai rapporti degli ispettori inglesi. E
+                            <lb /> in verità, se ogni legge che punisce dovesse ritenersi inef
+                            <lb break="no"/> ficace per ciò solo che non tutte le colpe sono scoperte,
+                            <lb /> provate, e soggiacciono a condanna, si potrebbe dir vana
+                            <lb /> la <choice><orig><distinct type="archaic">più parte</distinct></orig><reg>maggior parte</reg></choice> dei codici penali.
+                        </ab>
+
+                        <ab facs="#p279_p6" xml:id="pag279_par6" corresp="#cb2_279">
+                            <lb /> Ma veniamo a ciò che forma veramente la sostanza di
+                            <lb /> queste opposizioni. Siccome il lavoro dei fanciulli è assai
+                            <lb /> meno rimunerato, e facendo la concorrenza al <choice><orig><distinct type="archaic">lavoro virile</distinct></orig><reg>lavoro degli adulti</reg></choice>
+                            <lb /> tende per conseguenza a ribassare i salari, così <choice><orig><distinct type="archaic">temesi</distinct></orig><reg>temiamo</reg></choice> che,
+                            <lb /> tolta la concorrenza medesima, il salario del lavoratore ri
+                            <lb break="no"/> salga, o accresca il costo delle produzioni. Ma è egli lecito
+                            <lb /> per <choice><orig>favoreggiar</orig><reg>favoreggiare</reg></choice> la produzione presente, <choice><orig><distinct type="archaic">porre in non cale</distinct></orig><reg>ignorare</reg></choice>
+                            <lb /> la produzione futura? e passar sopra alle leggi dell’igiene
+                            <lb /> e della morale? Certo no, <choice><orig><distinct type="rare">oltrèdichè</distinct></orig><reg>inoltre</reg></choice> noi crediamo che il
+                            <lb /> costo di produzione nelle nostre industrie possa esser sce
+                            <lb break="no"/> mato da altre cause, come una maggiore abilità tecnica, una
+                            <lb /> più economica direzione, e via dicendo: accogliamo anche
+                            <lb /> di buon grado, e invochiamo, se è possibile, la diminuzione
+                            <lb /> e l’abolizione dei dazi d’uscita per gli zolfi, che propone il
+                            <lb /> <choice><abbr>prof.</abbr><expan>professore</expan></choice> <persName ref="#Mantero">Mantero</persName>. <choice><orig><distinct type="archaic">Tolgansi</distinct></orig><reg>che si tolgano</reg></choice> pure gli ostacoli artificiali alla pro
+                            <lb break="no"/> duzione. Ma quando fosse dimostrato che noi non possiamo
+                            <lb /> sostenere codeste industrie in altro modo che abusando delle
+                            <lb /> forze della fanciullezza, ciò significherebbe che le industrie
+                            <lb /> medesime nelle condizioni attuali non sono naturali al paese
+                            <lb /> nostro, e che bisogna sostenerle con una protezione artifi
+                            <lb break="no"/> ciale. La quale non sarebbe qui di dazi elevati al confine,
+                            <lb /> ma di una forma ben più crudele, apportatrice di danni fisici
+                            <lb /> e morali alle generazioni crescenti.
+                        </ab>
+
+                        <ab facs="#p279_p7" xml:id="pag279_par7" corresp="#cb2_279">
+                            <lb /> Ma infine, dice il <persName ref="#Mantero">Mantero</persName>, voi togliete ai ragazzi stessi
+                            <lb /> un guadagno, e per conseguenza alle famiglie un mezzo di
+                            <lb /> più forte e succosa alimentazione. Se è vero che la diminu
+                            <lb break="no"/> zione del lavoro dei bambini, renda più costose le spese
+                            <lb /> di produzione accrescendo il salario degli uomini, che è
+                            <lb /> 1’argomento che abbiamo trattato sopra, ciò non av
+                            <lb break="no"/> verrà, meno nel caso di ragazzi senza padre vivente o noto,
+                            <lb /> perocché il padre e i fratelli maggiori guadagneranno di
+                            <lb /> più. Ma se, ciò <choice><orig><distinct type="rare">non ostante</distinct></orig><reg>nonostante</reg></choice>, il <choice><orig><distinct type="archaic">salario virile</distinct></orig><reg>salario degli adulti</reg></choice> rimanesse im
+                            <lb break="no"/> mutato, anche quando fosse in parte temperato, in parte
+                            <lb /> proibito il lavoro dei fanciulli, noi saremmo costretti di rico
+                            <lb break="no"/> noscere allora una condizione di cose assai più grave, alla
+                            <lb /> quale non sappiamo che l’Economia pubblica abbia ancora
+                            <lb /> escogitato alcun rimedio, cioè la soverchianza della popola
+                            <lb break="no"/> zione alla <choice><orig><distinct type="archaic">dimanda</distinct></orig><reg>domanda</reg></choice> di lavoro. In tal caso il lavoro dei fan
+                            <lb break="no"/> ciulli non farebbe altro che togliere il pane agli uomini, e la
+                            <lb /> famiglia sarebbe anche al presente misera e sprovvista.
+                        </ab>
+
+                        <ab facs="#p279_p8" xml:id="pag279_par8" corresp="#cb2_279">
+                            <lb /> Ci resta un’ultima osservazione da fare, non più sulla
+                            <lb /> relazione del <choice><abbr>prof.</abbr><expan>professore</expan></choice> <persName ref="#Mantero">Mantero</persName>, ma sopra un opuscolo del pro
+                            <lb break="no"/> fessore <persName ref="#De_Luca_Carnazza">De Luca Carnazza</persName> di <placeName ref="#Catania">Catania</placeName>, intorno al medesimo
+                        </ab>
+
+                    <milestone unit="page" n="280"/>
+                    <pb n="3" facs="#p280" xml:id="pb280" />
+                        <cb xml:id="cb1_280" n="1" corresp="#pb280"/>
+
+                        <ab facs="#p280_p1" xml:id="pag280_par1" corresp="#cb1_280">
+                            <lb /> argomento. Questi accetta in massima il progetto di legge,
+                            <lb /> accetta anche nelle miniere e nelle cave la vigilanza degli
+                            <lb /> ingegneri governativi; ma quanto agli opifici, vorrebbe che
+                            <lb /> in omaggio all’autonomia locale, questa vigilanza anziché
+                            <lb /> a rigidi ispettori venisse affidata ai sindaci o a <term ref="#probi_viri"><choice><orig><distinct type="archaic">probi viri</distinct></orig><reg>uomini onesti</reg></choice></term> del 
+                            <lb /> paese, e sussidiariamente alle autorità di pubblica sicurezza.
+                            <lb /> Noi teniamo ferma <choice><orig>la opinione</orig><reg>l’opinione</reg></choice> contraria. I sindaci o i <term ref="#probi_viri"><choice><orig><distinct type="archaic">probi
+                            <lb /> viri</distinct></orig><reg>uomini onesti</reg></choice></term> del luogo hanno troppe relazioni di parentela, di ri 
+                            <lb break="no"/> guardi, d’interessi, per poter esercitare la vigilanza che si
+                            <lb /> richiede. La istituzione degli ispettori è a nostro avviso una
+                            <lb /> condizione indispensabile alla riuscita della legge: e sarebbe
+                            <lb /> minor male lasciar le cose come stanno, di quello che con
+                            <lb break="no"/> gegnarle <choice><orig><distinct type="rare">in guisa</distinct></orig><reg>in modo</reg></choice> (e purtroppo in <placeName ref="#Italia">Italia</placeName> il caso non è raro)
+                            <lb /> da far <choice><orig><distinct type="rare">sembiante</distinct></orig><reg>sembrare</reg></choice> di aver riparato ad un male, quando non
+                            <lb /> abbiamo riparato a nulla, e il male perdura tanto più
+                            <lb /> grave che vi si aggiunge manifesta la violazione della
+                            <lb /> legge. 
+                        </ab>                     
+                </div>
+
+                <!--BIBLIOGRAFIA E NOTIZIE-->
+
+                <div type="bibliografia_notizie" org="uniform" sample="medial">
+                    <div type="entrata_bibliografica" n="1">
+                        <milestone unit="page" n="178"/>
+                        <pb n="1" facs="#p178" xml:id="pb178"/>
+                            <cb xml:id="cb2_178" n="2" corresp="#pb178"/>
+                         
+                            <head rend="align(center) case(allcaps)" facs="#p178_title" xml:id="pag178_title" corresp="#cb2_178">
+                                <lb /> Scienze sociali 
+                            </head>
+
+                            <ab facs="#p178_bibl" xml:id="pag178_bibl" corresp="#cb2_178">
+                                <bibl>
+                                    <lb />
+                                    <author rend="case(allcaps)">
+                                        <persName ref="#raimondi">
+                                            <forename>Giacomo</forename> <surname>Raimondi</surname>
+                                        </persName>
+                                    </author>, 
+                                    <title level="m" rend="italic" ref="#legge_miseria">La legge della miseria</title>, conferenza. 
+                                    <pubPlace>Milano</pubPlace>, 
+                                    <publisher>
+                                        <orgName ref="#frat_treves">
+                                            <choice>
+                                                <abbr>Frat.</abbr>
+                                                <expan>Fratelli</expan>
+                                            </choice> Treves
+                                        </orgName>
+                                    </publisher>, 
+                                    <date when="1879">1879</date>.
+                                </bibl>
+                            </ab>
+
+                            <ab facs="#p178_p1" xml:id="pag178_par1" corresp="#cb2_178">
+                                <lb /> L' <choice><abbr>A.</abbr><expan>Autore</expan></choice> di questa conferenza è un <term ref="#Malthusianesimo">Malthusiano</term> convinto.
+                                <lb /> La legge della miseria sta, secondo lui, nell’aumento sover
+                                <lb break="no"/> chio della popolazione, aumento più rapido che non i mezzi
+                                <lb /> di sussistenza. Di qui deduce che per riparare alla miseria
+                                <lb /> vi è un solo mezzo efficace: diminuire <hi rend="italic">anche artificialmente</hi>
+                                <lb /> <ref type="pagination" target="#legge_miseria"><choice><abbr>p.</abbr><expan>pagina</expan></choice> <num value="34">34</num></ref> la fecondità umana.
+                            </ab>
+
+                            <ab facs="#p178_p2" xml:id="pag178_par2" corresp="#cb2_178">
+                                <lb /> Ma noi crediamo che 1’<choice><abbr>A.</abbr><expan>Autore</expan></choice> <choice><orig><distinct type="archaic">siasi</distinct></orig><reg>si sia</reg></choice> lasciato trasportare un
+                                <lb /> po' troppo oltre dalla sua immaginazione. La miseria esiste
+                                <lb /> ed è gravissima: ma la causa non sta che in parte nella
+                                <lb /> soverchia fecondità delle classi inferiori, ma molto anche
+                                <lb /> nelle tristi conseguenze delle ingiustizie del passato, nel
+                                <lb break="no"/> l’indifferenza dello classi ricche per le povere, nel sistema
+                                <lb /> della grande proprietà e della grande industria, nella ri
+                                <lb break="no"/> voluzione economica prodotta dai nuovi mezzi di produ
+                                <lb break="no"/> zione e di trasporto, nell’agglomerarsi delle popolazioni
+                                <lb /> nelle grandi città, nelle tasse gravose, nelle crisi economi
+                                <lb break="no"/> che quasi periodiche, <choice><abbr>ecc.</abbr><expan>eccetera</expan></choice> L’autore confonde la questione
+                                <lb /> <hi rend="italic">sociale</hi> <choice><orig><distinct type="archaic">colla</distinct></orig><reg>con la</reg></choice> questione del <term ref="#pauperismo">pauperismo</term>, mentre sono ben di
+                                <lb break="no"/> stinte: la questione sociale od operaia (come <choice><orig><distinct type="archaic">dovrebbesi</distinct></orig><reg>dovremmo</reg></choice>
+                                <lb /> dire) si rivela anche quando gli operai godono di una certa
+                                <lb /> agiatezza e di alti salari, come in <placeName ref="#Inghilterra">Inghilterra</placeName> e in <placeName ref="#Germania">Germa
+                                <lb break="no"/> nia</placeName>: il <term ref="#pauperismo" rend="italic">pauperismo</term> è una piaga <choice><orig><distinct type="archaic">de’</distinct></orig><reg>dei</reg></choice> popoli di scarso sviluppo
+                                <lb /> economico e con tendenze neghittose, come in parte, sven
+                                <lb break="no"/> turatamonte l’italiano.
+                            </ab>
+
+                            <ab facs="#p178_p3" xml:id="pag178_par3" corresp="#cb2_178">
+                                <lb /> La <hi rend="italic">politica</hi> di <hi rend="italic">isterilimento</hi> (per usare una frase inglese),
+                                <lb /> che l’<choice><abbr>A.</abbr><expan>Autore</expan></choice> consiglia, urta troppo il senso morale: non è <choice><orig><distinct type="archaic">coa</distinct></orig><reg>con</reg></choice>
+                                <lb /> essa che i popoli divengono grandi. La conquista succes
+                                <lb break="no"/> siva della terra per parte della civiltà, la diffusione di que
+                                <lb break="no"/> sta, ne sarebbero impedite. I popoli più fecondi sono i po
+                                <lb break="no"/> poli conquistatori e colonizzatori: spetta ad essi l’avvenire.
+                                <lb /> Si svolga e si regoli l’emigrazione, e l’aumento rapido
+                                <lb /> della popolazione non sarà piu da considerarsi come un
+                                <lb /> danno, ma come un beneficio. Potrà venire un giorno in
+                                <lb /> cui si debba dire diversamente, ma esso è ancora tanto
+                                <lb /> lontano da non doversene preoccupare.
+                            </ab>
+
+                            <ab facs="#p178_p4" xml:id="pag178_par4" corresp="#cb2_178">
+                                <lb /> Nè si lasci l’<choice><abbr>A.</abbr><expan>Autore</expan></choice> lusingare dall’esempio della <placeName ref="#Francia">Francia</placeName>,
+                                <lb /> nè affermi che lo scettro della ricchezza è passato dalla
+                                <lb /> opulenta <placeName ref="#Inghilterra">Inghilterra</placeName> nella torbida <placeName ref="#Francia">Francia</placeName>, <choice><orig><distinct type="archaic">ove</distinct></orig><reg>dove</reg></choice> la legge
+                                <lb /> Malthusiaua più comincia a trionfare <ref type="pagination" target="#legge_miseria"><choice><abbr>p.</abbr><expan>pagina</expan></choice> (<num value="35">35</num>)</ref>. Non sap
+                                <lb break="no"/> piamo davvero dove 1’<choice><abbr>A.</abbr><expan>Autore</expan></choice> abbia preso la prima notizia:
+                                <lb /> dall’aspetto della ricchezza materiale l’<placeName ref="#Inghilterra">Inghilterra</placeName> supera
+                            </ab>                         
+
+                        <milestone unit="page" n="179"/>
+                        <pb n="2" facs="#p179" xml:id="pb179" />
+                            <cb xml:id="cb1_179" n="1" corresp="#pb179"/>
+
+                            <ab facs="#p179_p1" xml:id="pag179_par1" corresp="#cb1_179">
+                                <lb /> ancora di molto la <placeName ref="#Francia">Francia</placeName>: il solo commercio generale
+                                <lb /> inglese supera i <num value="10">10</num> miliardi, il francese non arriva ai <num value="10">10</num>.
+                                <lb /> Il trionfo della legge <term ref="#Malthusianesimo">Malthusiana</term> in Francia è un fatto:
+                                <lb /> ma vi ha prodotto una stazionarietà della popolazione, che
+                                <lb /> impensierisce gli uomini più colti di quel paese: mentre
+                                <lb /> l’<placeName ref="#Inghilterra">Inghilterra</placeName> colonizza, la <placeName ref="#Francia">Francia</placeName> non si muove; mentre
+                                <lb /> la <placeName ref="#Germania">Germania</placeName> fra pochi anni avrà <num value="50">50</num> milioni di abitanti, la
+                                <lb /> <placeName ref="#Francia">Francia</placeName> non sarà a <num value="40">40</num>. La lotta per I’<hi rend="italic">esistenza</hi> è legge an
+                                <lb break="no"/> che per le nazioni; ed in questa lotta come potrà vincere
+                                <lb /> la <placeName ref="#Francia">Francia</placeName> <term ref="#Malthusianesimo">Malthusiana</term>?
+                                <lb />
+                            </ab>
+
+                            <ab facs="#p179_p2" xml:id="pag179_par2" corresp="#cb1_179">
+                                <lb /> L’<choice><abbr>A.</abbr><expan>Autore</expan></choice> farà opera santa predicando la previdenza nel
+                                <lb /> generare; ma si guardi dall’ esaminare i problemi sociali
+                                <lb /> da un punto di vista troppo ristretto e non si mostri così
+                                <lb /> diffidente dell’ azione dei poteri sociali e politici nel lenire
+                                <lb /> la miseria.
+                            </ab>
+
+                    </div>
+
+                    <div type="entrata_bibliografica" n="2">
+                        <milestone unit="separator" rend="line"/>
+
+                        <head rend="align(center) case(allcaps)" facs="#p179_title" xml:id="pag179_title" corresp="#cb1_179">
+                            <lb /> tecnologia. 
+                        </head>
+
+                        <ab facs="#p179_bibl" xml:id="pag179_bibl" corresp="#cb1_179">                                    
+                            <bibl>
+                                <author rend="case(allcaps)">
+                                    <name>
+                                        <persName ref="#Girolamo_Mari">
+                                            <forename>Girolamo</forename>
+                                            <surname>Mari</surname>
+                                        </persName>
+                                    </name>
+                                </author>
+                                <title level="m" rend="italic" ref="#la_storia_naturale">
+                                    La storia naturale nelle sue applicazioni con
+                                    riguardo speciale ai prodotti italiani
+                                </title>, trattato redatto per
+                                le scuole commerciali e professionali e per il ceto dei
+                                commercianti ed industriali.
+                                (<pubPlace ref="#Piacenza">Piacenza</pubPlace>, 
+                                <publisher>
+                                    <choice><abbr>tip. ed.</abbr><expan>tipografia editrice</expan></choice> Te
+                                    <lb break="no"/>deschi
+                                </publisher>).
+                            </bibl>
+                        </ab>
+
+                        <ab facs="#p179_p1_2" xml:id="pag179_par1_2" corresp="#cb1_179">
+                            <lb /> Il <choice><abbr>dott.</abbr><expan>dottore</expan></choice> <persName ref="#Girolamo_Mari">Mari</persName> è professore di storia naturale applicata
+                            <lb /> nel <orgName ref="#Regio_Istituto_Tecnico_Piacenza"><choice><abbr>R.</abbr><expan>Regio</expan></choice>Istituto Tecnico di <placeName ref="#Piacenza">Piacenza</placeName></orgName>; in tale qualità egli ha
+                            <lb /> dovuto svolgere il programma governativo di questa ma
+                            <lb break="no"/> teria e, non conoscendo alcun libro di testo da indicare ai
+                            <lb /> suoi scolari, <choice><orig><distinct type="rare">principiò</distinct></orig><reg>cominciò</reg></choice> a <choice><orig>rediger</orig><reg>redigere</reg></choice> degli appunti che ora im
+                            <lb break="no"/> pinguati e completati, egli presenta alle stampe in due
+                            <lb /> volumi.
+                        </ab>
+
+                        <ab facs="#p179_p2_2" xml:id="pag179_par2_2" corresp="#cb1_179">
+                                <lb /> L’<choice><abbr>A.</abbr><expan>Autore</expan></choice> premette, in una prefazione, <choice><orig><distinct type="rare">ch’egli</distinct></orig><reg>che egli</reg></choice> ha seguito
+                                <lb /> la classificazione del programma governativo, di ripartire
+                                <lb /> cioè le materie secondo i regni (minerale, vegetale ed ani
+                                <lb /> male) da cui provengono, ed infatti egli ha seguito con
+                                <lb /> mirabile scrupolosità la classificazione ufficiale, non solo
+                                <lb /> per <choice><orig>esser</orig><reg>essere</reg></choice> quella impostagli dal programma, ma perchè la
+                                <lb /> classificazione in gruppi gli è sembrata la più <hi rend="italic">razionale</hi> e
+                                <lb /> <hi rend="italic">confacente allo scopo</hi> <ref target="#la_storia_naturale">(<choice><abbr>pref.</abbr><expan>prefazione</expan></choice> p. <num value="7">VII</num>)</ref>: <hi rend="italic">una distinzione</hi>, dice l’autore,
+                                <lb /> <q who="#Girolamo_Mari"><hi rend="italic">che avesse per punto di partenza un criterio puramente scienti
+                                <lb break="no"/> fico mi sembrava fuor di luogo; invece il riunire assieme quelle
+                                <lb /> sostanze che hanno ricevuto la stessa applicazione, mi parve più
+                                <lb /> logico e in pari tempo più utile</hi></q>. L’<choice><abbr>A.</abbr><expan>Autore</expan></choice> però non ha osser
+                                <lb break="no"/> vato che il programma ministeriale non attua che in parte
+                                <lb /> questa logica classificazione, <choice><orig><distinct type="archaic">imperocchè</distinct></orig><reg>perciò</reg></choice> le materie colo
+                                <lb break="no"/> ranti minerali, ad esempio, sono separate dalle materie colo
+                                <lb break="no"/> ranti vegetali, e queste ben lontane dalla <term ref="#cocciniglia">cocciniglia</term>, dal
+                                <lb /> <term ref="#kermes">kermes</term> ec., che sono materie coloranti animali:
+                            </ab>
+
+                            <ab facs="#p179_p3" xml:id="pag179_par3" corresp="#cb1_179">
+                                <lb /> L’<choice><abbr>A.</abbr><expan>Autore</expan></choice> ha perfettamente ragione quando dice nella sua
+                                <lb /> prefazione: <q who="#Girolamo_Mari"><hi rend="italic">Ad esempio, parlando delle materie concianti, non
+                                <lb /> è di un interesse secondario che una sia una corteccia, un’altra
+                                <lb /> un legno, una terza un frutto? non vai meglio averle tutte sotto
+                                <lb break="no"/> mano, anziché andarle a cercare in articoli separati e fra loro
+                                <lb /> lontani?</hi></q> — ed è veramente curioso che dopo detto ciò l’<choice><abbr>A.</abbr><expan>Autore</expan></choice>
+                                <lb /> non abbia veduto che adottando il programma governa
+                                <lb break="no"/> tivo cadeva appunto in questo difetto. Ed un simile di
+                                <lb break="no"/> fetto non poteva non accadere quando invece di dare ai
+                                <lb /> giovani della sezione commerciale degli Istituti Tecnici un
+                                <lb /> corso speciale di <term ref="#etude_marchandises" xml:lang="fr" rend="italic">Étude des marchandises</term>, com’è chiamato in
+                                <lb /> <placeName ref="#Francia">Francia</placeName>, corso indispensabile a chi vuol mettersi nel com
+                                <lb break="no"/> mercio, si è dato un corso di coltura generale, utile ma non
+                                <lb /> necessario, di <term ref="#storia_naturale" rend="italic">Storia naturale applicata al commercio</term> il quale
+                                <lb /> corso esige, logicamente, la separazione delle materie greg
+                                <lb break="no"/> gie <choice><orig><distinct type="archaic">ne’</distinct></orig><reg>nei</reg></choice> tre regni della natura: mentre il corso di <term ref="#merceologia" rend="italic">Studio
+                                <lb /> delle merci</term> o <term ref="#merceologia" rend="italic"><choice><orig><distinct type="archaic">Merciologia</distinct></orig><reg>Merceologia</reg></choice></term>, o <term ref="#merceologia" rend="italic">Tecnologia commerciale</term> come si
+                                <lb /> voglia chiamare, divide le materie secondo l’uso al quale
+                                <lb /> sono destinate, cioè precisamente in conformità delle parole
+                                <lb /> dell’<choice><abbr>A.</abbr><expan>Autore</expan></choice>. che sopra abbiamo citato. 
+                            </ab>
+
+                            <ab facs="#p179_p4" xml:id="pag179_par4" corresp="#cb1_179">
+                                <lb /> Astrazion fatta da questo difetto di sistema, non impu 
+                            </ab>
+
+   
+                        <cb xml:id="cb2_179" n="2" corresp="#pb179"/>
+                    
+                            <ab facs="#p179_p5" xml:id="pag179_par5" corresp="#cb2_179">
+                                <lb break="no"/> tabile all’autore, il libro è fatto bene ed è ricco di notizie
+                                <lb /> e di dati utili ed importanti.
+                            </ab>
+
+                            <ab facs="#p179_p6" xml:id="pag179_par6" corresp="#cb2_179">
+                                <lb /> Non possiamo lodare però 1’<choice><abbr>A.</abbr><expan>Autore</expan></choice> di non aver tenuto af
+                                <lb break="no"/> fatto parola delle adulterazioni e delle falsificazioni, nè ci
+                                <lb /> sembra sia giustificata tale lacuna dalle ragioni che egli
+                                <lb /> porta nella prefazione; egli dice che il libro è elementare,
+                                <lb /> <choice><orig><distinct type="archaic">ch’</distinct></orig><reg>che</reg></choice> esso si indirizza a giovani esordienti o a persone che
+                                <lb /> conoscono già la parte pratica <choice><orig><distinct type="archaic">de’</distinct></orig><reg>dei</reg></choice> loro affari, ma non pensa
+                                <lb /> che tali giovani ignorano completamente i criteri scientifici
+                                <lb /> per le analisi tecniche che l’<choice><abbr>A.</abbr><expan>Autore</expan></choice> poteva benissimo accennare
+                                <lb /> senza dimostrarle. Tant’è vero poi che l’<choice><abbr>A.</abbr><expan>Autore</expan></choice> ha sentito in ciò
+                                <lb /> il lato debole del suo lavoro, che ha rimandato per questa
+                                <lb /> parte i lettori al <title level="m" type="book" rend="italic" ref="#trattato_merciologia">trattato di Merciologia tecnica</title> dei signori
+                                <lb /> <persName ref="#Vierthaler">Vierthaler</persName> e <persName ref="#Botture">Botture</persName>, trattato abbastanza buono, benché
+                                <lb /> disordinatissimo.
+                            </ab>        
+
+                    </div>
+
+                    <!-- NOTIZIE -->
+                    <div type="notizie"  org="uniform" sample="initial">
+                        <milestone unit="page" n="192"/>
+                        <pb n="1" facs="#p292" xml:id="pb292"/>
+                            <cb xml:id="cb2_292" n="2" corresp="#pb292"/>
+                            <list rend="simple">
+
+                                <head rend="align(center) case(allcaps)" facs="#p292_title" xml:id="pag292_title" corresp="#cb2_292">
+                                    <lb />NOTIZIE 
+                                </head>
+
+                                <item facs="#p292_p1" xml:id="pag292_not1" corresp="#cb2_292">
+                                    <lb /> Il saggio di <persName ref="#Oppert">Gustavo Oppert</persName> sulla <title type="article" rend="italic" ref="#classificazione_lingue">Classificazione delle lingue</title> che
+                                    <lb /> originariamente è stato pubblicato nel <title type="journal" rend="italic" ref="#madras_journal">Madras Journal of Literature and
+                                    <lb /> Science</title> del <date when="1878">1878</date>, è stato stampato separatamente dai <persName ref="#Trubner">Trübner</persName>.
+                                    <lb/> <p rend="align(right)"> (<title type="journal" rend="italic" ref="#accademy">The Academy</title>)</p>
+                                </item>
+
+                                <item facs="#p292_p2" xml:id="pag292_not2" corresp="#cb2_292">
+                                    <lb /> <persName ref="#giulio_verne">Giulio Verne</persName> prepara in collaborazione con <persName ref="#gabriele_marcel">Gabriele Marcel</persName> una
+                                    <lb /> opera più seriamente scientifica che quelle che sinora era solito di pub
+                                    <lb break="no"/> blicare. Sarà intitolata <title type="article" rend="italic" ref="#esplorazione_mondo">L'Esplorazione del Mondo</title> e tratterà anche
+                                    <lb /> delle ultime scoperte che hanno interessato tanto il mondo scientifico.
+                                    <lb/> <p rend="align(right)">(<title type="journal" rend="italic" ref="#atheneum">Atheneum</title>)</p>
+                                </item>
+
+                            </list>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </body>
+
+        <back>
+            <div>
+              
+              <!-- Elenco persone -->
+
+              <listPerson>
+
+                    <head>Elenco persone</head>
+
+                        <person xml:id="Rodriguez">
+                            <persName>
+                                <forename>F.</forename>
+                                <surname>Rodriguez</surname>
+                            </persName>
+                            <occupation>Giornalista</occupation>
+                        </person>
+
+                        <person xml:id="Parini">
+                            <persName>
+                                <ref target="https://it.wikipedia.org/wiki/Giuseppe_Parini"/>
+                                <forename>Giuseppe</forename>
+                                <surname>Parini</surname>
+                            </persName>
+                            <occupation>Poeta</occupation>
+                            <birth when="1729-05-23">23 maggio 1729</birth>
+                            <death when="1799-08-15">15 agosto 1799</death>
+                            <note>Giuseppe Parini è stato un poeta e abate italiano. Membro dell'Accademia dei Trasformati, fu uno dei massimi esponenti dell'illuminismo e del neoclassicismo in Italia.</note>
+                        </person>
+
+                        <person xml:id="Mantero">
+                            <persName>
+                                <surname>Mantero</surname>
+                            </persName>
+                            <occupation>Professore</occupation>
+                        </person>
+
+                        <person xml:id="Frère-Orban">
+                            <persName>
+                                <ref target="https://it.wikipedia.org/wiki/Walth%C3%A8re_Fr%C3%A8re-Orban"/>
+                                <forename>Walthère</forename>
+                                <surname>Frère-Orban</surname>
+                            </persName>
+                            <occupation>Politico, Primo Ministro del Belgio</occupation>
+                            <birth when="1812-04-24">24 aprile 1812</birth>
+                            <death when="1896-04-21">21 aprile 1896</death>
+                            <note>Politico belga liberale, noto per le sue riforme economiche e sociali nel XIX secolo.</note>
+                        </person>
+                
+                        <person xml:id="Parodi">
+                            <persName>
+                                <surname>Parodi</surname>
+                            </persName>
+                            <occupation>Professore</occupation>
+                        </person>
+
+                        <person xml:id="De_Luca_Carnazza">
+                            <persName>
+                                <surname>De Luca Carnazza</surname>
+                            </persName>
+                            <occupation>Professore</occupation>
+                        </person>
+
+                        <person xml:id="raimondi">
+                            <persName>
+                                <forename>Giacomo</forename>
+                                <surname>Raimondi</surname>
+                            </persName>
+                            <occupation>Professore</occupation>
+                        </person>
+
+                        <person xml:id="Girolamo_Mari">
+                            <persName>
+                                <forename>Girolamo</forename>
+                                <surname>Mari</surname>
+                            </persName>
+                            <occupation>Professore</occupation>
+                        </person>
+
+                        <person xml:id="Vierthaler">
+                            <persName>
+                                <ref target="https://www.boegan.it/2020/07/arturo-vierthaler/"/>
+                                <forename>Arturo</forename>
+                                <surname>Vierthaler</surname>
+                            </persName>
+                            <occupation>Professore</occupation>
+                            <birth when="1838-01-18">18 gennaio 1838</birth>
+                            <death when="1901-02-20">20 febbraio 1901</death>
+                            <note> Professore austriaco di chimica, di merceologia e di altre discipline naturalistiche</note>
+                        </person>
+
+                        <person xml:id="Botture">
+                            <persName>
+                                <surname>Botture</surname>
+                            </persName>
+                        </person>
+
+                        <person xml:id="Oppert">
+                            <persName>
+                                <ref target="https://en.wikipedia.org/wiki/Gustav_Solomon_Oppert"/>
+                                <forename>Gustavo</forename>
+                                <surname>Oppert</surname>
+                            </persName>
+                            <occupation>Studioso di linguistica</occupation>
+                            <birth when="1836-06-30">6 giugno 1836</birth>
+                            <death when="1908-03-1">3 marzo 1908</death>
+                            <note> Professore di discipline linguistiche e editore del Madras Journal of Literature and Science dal 1878 al 1882 </note>
+                        </person>
+
+                        <person xml:id="Trubner">
+                            <persName>Trübner</persName>
+                            <occupation>Editore</occupation>
+                        </person>
+
+                        <person xml:id="giulio_verne">
+                            <persName>
+                                <ref target="https://it.wikipedia.org/wiki/Jules_Verne"/>
+                                <forename>Giulio</forename>
+                                <surname>Verne</surname>
+                            </persName>
+                            <persName type="variant">
+                                <forename>Jules</forename>
+                                <surname>Verne</surname>
+                            </persName>
+                            <birth>
+                                <date when="1828-02-08">8 febbraio 1828</date>
+                                <placeName>Nantes, Francia</placeName>
+                            </birth>
+                            <death>
+                                <date when="1905-03-24">24 marzo 1905</date>
+                                <placeName>Amiens, Francia</placeName>
+                            </death>
+                            <occupation>Scrittore e autore di narrativa d'avventura e fantascienza</occupation>
+                        </person>
+
+                        <person xml:id="gabriele_marcel">
+                            <persName>
+                                <forename>Gabriele</forename>
+                                <surname>Marcel</surname>
+                            </persName>
+                        </person>
+              </listPerson>                  
+          
+              <!-- Elenco luoghi -->
+
+              <listPlace>
+
+                    <head>Elenco luoghi</head>
+
+                        <place xml:id="torino">
+                            <placeName>
+                                <ref target="https://it.wikipedia.org/wiki/Torino">Torino</ref>
+                            </placeName>
+                            <location>
+                                <country>Italia</country>
+                                <bloc>Europa</bloc>
+                            </location>
+                        </place>
+
+                        <place xml:id="udine">
+                            <placeName type="city">
+                                <ref target="https://it.wikipedia.org/wiki/Udine">udine</ref>
+                            </placeName>
+                            <location>
+                                <country>Italia</country>
+                                <bloc>Europa</bloc>
+                            </location>
+                        </place>
+
+                        <place xml:id="livorno">
+                            <placeName type="city">
+                                <ref target="https://it.wikipedia.org/wiki/Livorno">Livorno</ref>
+                            </placeName>
+                            <location>
+                                <country>Italia</country>
+                                <bloc>Europa</bloc>
+                            </location>
+                        </place>
+
+                        <place xml:id="roma">
+                            <placeName type="city">
+                                <ref target="https://it.wikipedia.org/wiki/Roma">Roma</ref>
+                            </placeName>
+                            <location>
+                                <country>Italia</country>
+                                <bloc>Europa</bloc>
+                            </location>
+                        </place>
+
+                        <place xml:id="Parigi">
+                            <placeName type="city">
+                                <ref target="https://it.wikipedia.org/wiki/Parigi">Parigi</ref>
+                            </placeName>
+                            <location>
+                                <country>Francia</country>
+                                <bloc>Europa</bloc>
+                            </location>
+                        </place>
+
+                        <place xml:id="Londra">
+                            <placeName type="city">
+                                <ref target="https://it.wikipedia.org/wiki/Londra">Londra</ref>
+                            </placeName>
+                            <location>
+                                <country>Inghilterra</country>
+                                <bloc>Europa</bloc>
+                            </location>
+                        </place>
+
+                        <place xml:id="Berlino">
+                            <placeName type="city">
+                                <ref target="https://it.wikipedia.org/wiki/Berlino">Berlino</ref>
+                            </placeName>
+                            <location>
+                                <country>Germania</country>
+                                <bloc>Europa</bloc>
+                            </location>
+                        </place>
+
+                        <place xml:id="Vienna">
+                            <placeName type="city">
+                                <ref target="https://it.wikipedia.org/wiki/Vienna">Vienna</ref>
+                            </placeName>
+                            <location>
+                                <country>Austria</country>
+                                <bloc>Europa</bloc>
+                            </location>
+                        </place>
+
+                        <place xml:id="Italia">
+                            <placeName type="nation">
+                                <ref target="https://it.wikipedia.org/wiki/Italia">Italia</ref>
+                            </placeName>
+                            <location>
+                                <bloc>Europa</bloc>
+                            </location>
+                        </place>
+
+                        <place xml:id="Europa">
+                            <placeName type="continent">
+                                <ref target="https://it.wikipedia.org/wiki/Europa">Europa</ref>
+                            </placeName>
+                        </place>
+
+                        <place xml:id="como">
+                            <placeName type="city">
+                                <ref target="https://it.wikipedia.org/wiki/Como">Como</ref>
+                            </placeName>
+                            <location>
+                                <country>Italia</country>
+                                <bloc>Europa</bloc>
+                            </location>
+                        </place>
+
+                        <place xml:id="Sicilia" type="region">
+                            <placeName>
+                                <ref target="https://it.wikipedia.org/wiki/Sicilia">Sicilia</ref>
+                            </placeName>
+                            <location>
+                                <country>Italia</country>
+                                <bloc>Europa</bloc>
+                            </location>
+                        </place>
+
+                        <place xml:id="Catania">
+                            <placeName type="city">
+                                <ref target="https://it.wikipedia.org/wiki/Catania">Catania</ref>
+                            </placeName>
+                            <location>
+                                <country>Italia</country>
+                                <bloc>Europa</bloc>
+                            </location>
+                        </place>
+                        
+                        <place xml:id="Inghilterra">
+                            <placeName type="nation">
+                                <ref target="https://it.wikipedia.org/wiki/Inghilterra">Inghilterra</ref>
+                            </placeName>
+                            <location>
+                                <bloc>Europa</bloc>
+                            </location>
+                        </place>
+
+                        <place xml:id="Germania">
+                            <placeName type="nation">
+                                <ref target="https://it.wikipedia.org/wiki/Germania">Germania</ref>
+                            </placeName>
+                            <location>
+                                <bloc>Europa</bloc>
+                            </location>
+                        </place>
+                        
+                        <place xml:id="Francia">
+                            <placeName type="nation">
+                                <ref target="https://it.wikipedia.org/wiki/Francia">Francia</ref>
+                            </placeName>
+                            <location>
+                                <bloc>Europa</bloc>
+                            </location>
+                        </place>
+
+                        <place xml:id="Piacenza">
+                            <placeName type="city">
+                                <ref target="https://it.wikipedia.org/wiki/Piacenza">Piacenza</ref>
+                            </placeName>
+                            <location>
+                                <country>Italia</country>
+                                <bloc>Europa</bloc>
+                            </location>
+                        </place>
+              </listPlace>
+          
+              <!-- Elenco organizzazioni -->
+
+              <listOrg>
+
+                    <head>Elenco organizzazioni</head>
+
+                        <org xml:id="Stato">
+                            <orgName>
+                                <ref target="https://it.wikipedia.org/wiki/Stato_italiano"/>
+                                <name>Stato Italiano</name>
+                            </orgName>
+                            <desc>Lo Stato che governa l'Italia, nato ufficialmente con la proclamazione del Regno d'Italia nel 1861, basato sul sistema politico e amministrativo nazionale.</desc>
+                        </org>
+
+                        <org xml:id="Societa_Siciliana">
+                            <orgName>
+                                <ref target="https://docs.comune.palermo.it/archivio-biografico-consultazione.php?id=682"/>
+                                <name>Società Siciliana di Economia politica</name>
+                            </orgName>
+                            <desc>Fondata dall'economista Bruno Giovanni nel 1875.</desc>
+                            <location>
+                                <placeName ref="#Sicilia">Sicilia</placeName>
+                            </location>
+                        </org>
+
+                        <org xml:id="frat_treves">
+                            <orgName>
+                                <ref target="https://it.wikipedia.org/wiki/Fratelli_Treves"/>
+                                <name>Fratelli Treves</name>
+                            </orgName>
+                            <desc>Fondata da Emilio Treves nel 1889</desc>
+                            <location>
+                                <placeName>Milano</placeName>
+                            </location>
+                        </org>
+
+                        <org xml:id="Regio_Istituto_Tecnico_Piacenza">
+                            <orgName>Regio Istituto Tecnico di Piacenza</orgName>
+                            <location>
+                                <placeName ref="#Piacenza">Piacenza</placeName>
+                            </location>
+                        </org>
+              </listOrg>
+          
+              <!-- Elenco bibliografie -->
+
+              <listBibl>
+
+                    <head>Elenco bibliografie</head>
+
+                    <bibl xml:id="istruzione_professionale">
+                        <title type="article" level="a">L'Istruzione professionale e gli Istituti tecnici</title>
+                        <date when="1879-09-07">7 settembre 1879</date>
+                    </bibl>
+
+                    <bibl xml:id="La_Rassegna_Settimanale">
+                        <title type="journal" level="j">La Rassegna Settimanale</title>
+                        <author>
+                            <persName>
+                                <forename>Leopoldo</forename>
+                                <surname>Franchetti</surname>
+                            </persName>,
+
+                            <persName>
+                                <forename>Sydney</forename>
+                                <surname>Sonnino</surname>
+                            </persName>
+                        </author>
+                        <publisher>Casa editrice Barbera</publisher>
+                        <date from="1878-01-06" to="1882-01-29">1878-1882</date>
+                        <ref target="https://it.wikipedia.org/wiki/Rassegna_settimanale"></ref>
+                    </bibl>
+
+                    <bibl xml:id="legge_miseria">
+                        <title level="m">La legge della miseria</title>
+                        <author>
+                            <persName>
+                                <forename>Giacomo</forename>
+                                <surname>Raimondi</surname>
+                            </persName>
+                        </author>
+                        <pubPlace>Milano</pubPlace>
+                        <publisher>Fratelli Treves</publisher>
+                        <date when="1879">1879</date>
+                    </bibl>
+
+                    <bibl xml:id="la_storia_naturale">
+                        <title level="m">La storia naturale nelle sue applicazioni con riguardo speciale ai prodotti italiani</title>
+                        <author>
+                            <persName>
+                                <forename>Girolamo</forename>
+                                <surname>Mari</surname>
+                            </persName>
+                        </author>
+                        <pubPlace>Piacenza</pubPlace>
+                        <publisher>Tipografia Editrice Giuseppe Tedeschi</publisher>
+                        <date when="1879-01-01">1 gennaio 1879</date>
+                    </bibl>
+
+                    <bibl xml:id="Giornale_di_Scienze_naturali_ed_economiche">
+                        <title type="journal">Giornale di Scienze naturali ed economiche</title>
+                        <date when="1877">1877</date>
+                    </bibl>
+
+                    <bibl xml:id="trattato_merciologia">
+                        <title level="m" type="book" rend="italic">Trattato di Merciologia tecnica</title>
+                        <author>
+                            <persName ref="#Vierthaler">
+                                <forename>Arturo</forename>
+                                <surname>Vierthaler</surname>
+                            </persName>,
+
+                            <persName ref="#Botture">
+                                <surname>Botture</surname>
+                            </persName>
+                        </author>
+                        <date when="1875">1875</date>
+                    </bibl>
+
+                    <bibl xml:id="madras_journal">
+                        <title type="journal" rend="italic">Madras Journal of Literature and Science</title>
+                        <date when="1878">1878</date>
+                        <pubPlace>India</pubPlace>
+                        <publisher>Madras Literary Society</publisher>
+                        <ref target="https://en.wikipedia.org/wiki/Madras_Literary_Society"></ref>
+                    </bibl>
+
+                    <bibl xml:id="classificazione_lingue">
+                        <title type="article" rend="italic">Classificazione delle lingue</title>
+                        <author>
+                            <persName>
+                                <forename>Gustavo</forename>
+                                <surname>Oppert</surname>
+                            </persName>
+                        </author>
+                    </bibl>
+
+                    <bibl xml:id="accademy">
+                        <title type="journal" level="j">The Academy</title>
+                        <author>
+                            <persName>
+                                <forename>Charles</forename>
+                                <surname>Appleton</surname>
+                            </persName>
+                        </author>
+                        <pubPlace>Londra</pubPlace>
+                        <date from="1869-01-06" to="1915-01-29">1869–1915</date>
+                        <ref target="https://en.wikipedia.org/wiki/The_Academy_(periodical)"/>
+                    </bibl>
+
+                    <bibl xml:id="esplorazione_mondo">
+                        <title type="article" rend="italic">L'Esplorazione del Mondo</title>
+                        <author>
+                            <persName ref="#giulio_verne">
+                                <forename>Giulio</forename>
+                                <surname> Verne</surname>
+                            </persName>,
+
+                            <persName ref="#gabriele_marcel">
+                                <forename>Gabriele</forename>
+                                <surname>Marcel</surname>
+                            </persName>
+                        </author>
+                    </bibl>
+
+                    <bibl xml:id="atheneum">
+                        <title type="journal" rend="italic">The Athenaeum</title>
+                    </bibl>
+              </listBibl>
+
+              <list>
+
+                    <head>Glossario dei termini</head>
+
+                    <item xml:id="ministero">
+                        <gloss>ministero</gloss>
+                        <desc>organo amministrativo dello Stato, diretto da un ministro e preposto a un settore specifico della pubblica amministrazione.</desc>
+                    </item>
+
+                    <item xml:id="Agrimensura">
+                        <gloss>agrimensura</gloss>
+                        <desc>Ramo della topografia relativo alla misurazione, divisione e rappresentazione di terreni su carte a grande scala.</desc>
+                    </item>
+
+                    <item xml:id="Agrimensori">
+                        <gloss>agrimensori</gloss>
+                        <desc>Coloro che si occupano di agrimensura, ramo della topografia relativo alla misurazione, divisione e rappresentazione di terreni su carte a grande scala.</desc>
+                    </item>
+
+                    <item xml:id="probi_viri">
+                        <gloss>probi viri</gloss>
+                        <desc>In epoca romana e medievale, persone di alta reputazione morale e civile incaricate di giudicare, mediare o prendere decisioni in contesti giudiziari o amministrativi locali. Il termine indica quindi membri stimati della comunità chiamati a garantire equità e correttezza.</desc>
+                        <note>Espressione arcaica; spesso usata nei testi ottocenteschi per riferirsi a commissioni o giudici locali.</note>
+                    </item>
+
+                    <item xml:id="Malthusianesimo">
+                        <gloss>Malthusianesimo</gloss>
+                        <desc>Dottrina economica fondata sulle teorie di Thomas Malthus riguardanti la crescita della popolazione e le risorse alimentari.</desc>
+                    </item>
+
+                    <item xml:id="pauperismo">
+                        <gloss>Pauperismo</gloss>
+                        <desc>
+                            Termine utilizzato soprattutto nel XIX secolo per indicare la 
+                            condizione di estrema povertà diffusa tra ampie fasce della 
+                            popolazione, spesso come conseguenza di trasformazioni economiche 
+                            e sociali, come la rivoluzione industriale. Il pauperismo era 
+                            considerato non solo un problema economico, ma anche sociale e 
+                            politico, legato alla necessità di riforme e interventi statali 
+                            per garantire il sostentamento dei più poveri.
+                        </desc>
+                    </item>
+
+                    <item xml:id="cocciniglia">
+                        <gloss>cocciniglia</gloss>
+                        <desc>
+                            Insetto parassita appartenente alla famiglia delle Coccidae, usato storicamente 
+                            per la produzione di coloranti naturali di colore rosso intenso (carminio). 
+                            Questi insetti venivano allevati soprattutto su cactus come l'Opuntia. 
+                            Nel XIX secolo la cocciniglia era una merce molto preziosa nel commercio
+                            di prodotti tessili e pigmenti.
+                        </desc>
+                    </item>
+                    
+                    <item xml:id="kermes">
+                        <gloss>kermes</gloss>
+                        <desc>
+                            Colorante naturale di colore rosso scuro ottenuto dall’insetto 
+                            Kermes vermilio, che vive su alcune specie di quercia 
+                            mediterranea. Utilizzato fin dall’antichità per tingere tessuti e 
+                            filati, era considerato molto pregiato prima della diffusione della 
+                            cocciniglia americana, che lo ha progressivamente sostituito nel XIX secolo.
+                        </desc>
+                    </item>
+
+                    <item xml:id="etude_marchandises">
+                        <gloss xml:lang="fr">Étude des marchandises</gloss>
+                        <desc>
+                            Termine francese che indica lo studio delle merci, cioè una disciplina dedicata alla 
+                            classificazione e analisi delle merci nel contesto del commercio e dell'economia.
+                        </desc>
+                    </item>
+
+                    <item xml:id="storia_naturale">
+                        <gloss>storia naturale applicata al commercio</gloss>
+                        <desc>
+                            Disciplina che studia i prodotti naturali — come animali, piante e minerali — 
+                            con particolare attenzione alle loro applicazioni e al loro valore economico 
+                            e commerciale. Nel contesto ottocentesco, questa materia era insegnata negli 
+                            Istituti Tecnici e nelle scuole professionali per formare commercianti e 
+                            industriali, con lo scopo di fornire conoscenze utili al commercio e 
+                            all'industria.
+                        </desc>
+                    </item>
+
+                    <item xml:id="merceologia">
+                        <gloss>Merceologia</gloss>
+                        <desc>
+                            Disciplina che studia le merci in relazione alla loro natura, provenienza,
+                            produzione e utilizzo commerciale, con l'obiettivo di valutarne qualità e valore
+                            economico. Nell'Ottocento era insegnata negli Istituti Tecnici e nelle scuole 
+                            professionali per formare commercianti e industriali.
+                        </desc>
+                    </item>
+
+              </list>
+              
+          
+            </div>
+          </back>
+          
+
+    </text>
+
+</TEI>

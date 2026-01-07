@@ -1,0 +1,358 @@
+/* Header e Logo */
+
+.italic {
+    font-style: italic;
+}
+
+header.bg-light {
+    background-color: white !important;
+    border-bottom: 1px solid #dee2e6;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.header-logo {
+    max-width: 400px;
+    height: auto;
+    margin: 0 auto;
+    display: block;
+}
+
+.small-header-logo {
+    max-width: 70px;
+    height: auto;
+    margin-left: 60px;
+    padding-left: 0px;
+}
+
+.col-left-no-padding {
+    padding-left: 0 !important;
+}
+
+.heading.text-center {
+    background-color: rgb(247, 254, 255);
+    border-bottom: 2px solid #dee2e6;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Sidebar Navigation */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 120px;
+    height: 100vh;
+    background-color: #f8f9fa;
+    border-right: 1px solid #dee2e6;
+    box-shadow: 2px 0 4px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+.sidebar-content {
+    display: flex;
+    flex-direction: column;
+    padding: 10px 0;
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.sidebar-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 10px;
+    margin: 0px 10px;
+    background: none;
+    border: none;
+    border-bottom: 1px solid #dee2e6;
+    border-radius: 8px;
+    color: #6c757d;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.sidebar-btn:last-child {
+    border-bottom: none;
+}
+
+.sidebar-btn:hover {
+    background-color: #e9ecef;
+    color: #0d6efd;
+    transform: translateY(-2px);
+}
+
+.sidebar-btn.active {
+    background-color: #0d6efd;
+    color: white;
+}
+
+.sidebar-btn i {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.sidebar-btn span {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* Main Content */
+.main-content {
+    margin-left: 80px;
+    min-height: 100vh;
+}
+
+.badge.bg-primary:hover {
+  background-color: #0b5ed7;  
+  transform: translateY(-2px); 
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.badge.bg-primary:focus {
+  outline: 2px solid #0b5ed7;
+  outline-offset: 2px;
+}
+
+.facsimile-container {
+    position: relative;
+    display: inline-block;
+}
+
+#pagine {
+    max-width: 930px;
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    padding-bottom: 20px;
+}
+
+.zones-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.zone-link {
+    pointer-events: auto;
+}
+
+.zone {
+  position: absolute;
+  box-sizing: border-box;
+  cursor: pointer;
+  border-left: 0px solid rgba(0, 119, 255, 0.8); /* bordo inizialmente invisibile */
+  transition: border-left 0.2s ease; /* effetto morbido */
+}
+
+.zone:hover {
+  border-left: 3px solid rgba(0, 119, 255, 0.8); /* solo bordo sinistro */
+  margin-left: -5px;
+}
+
+.page-content {
+    display: block;
+    margin-left: 5%;
+    margin-right: 5%;
+}
+
+.paragraph {
+    padding: 10px;
+}
+
+/* Regolarizzazioni */
+.reg {
+    background-color: #e3f2fd;
+    color: #1976d2;
+    padding: 1px 1px;
+    border-radius: 3px;
+    font-weight: bold;
+    border: 1px solid #bbdefb;
+}
+
+.expan {
+    background-color: #e3f2fd;
+    color: #19d2d2;
+    padding: 1px 1px;
+    border-radius: 3px;
+    font-weight: bold;
+    border: 1px solid #bbdefb;
+}
+
+/* entità */
+.persName.active {
+    position: relative; 
+    cursor: pointer;
+    background-color: #e3f2fd;
+    color: #5119d2;
+    padding: 1px 1px;
+    border-radius: 3px;
+    font-weight: bold;
+    border: 1px solid #bbdefb;
+}
+
+.placeName.active {
+    position: relative; 
+    cursor: pointer;
+    background-color: #e3f2fd;
+    color: #19d22f;
+    padding: 1px 1px;
+    border-radius: 3px;
+    font-weight: bold;
+    border: 1px solid #bbdefb;
+}
+
+.orgName.active {
+    position: relative; 
+    cursor: pointer;
+    background-color: #e3f2fd;
+    color: #d2192c;
+    padding: 1px 1px;
+    border-radius: 3px;
+    font-weight: bold;
+    border: 1px solid #bbdefb;
+}
+
+.title.active {
+    position: relative; 
+    cursor: pointer;
+    background-color: #e3f2fd;
+    color: #d26f19;
+    padding: 1px 1px;
+    border-radius: 3px;
+    font-weight: bold;
+    border: 1px solid #bbdefb;
+}
+
+.term.active {
+    position: relative; 
+    cursor: pointer;
+    background-color: #e3f2fd;
+    color: #d2cf19;
+    padding: 1px 1px;
+    border-radius: 3px;
+    font-weight: bold;
+    border: 1px solid #bbdefb;
+}
+
+.num.active {
+    position: relative; 
+    cursor: pointer;
+    background-color: #e3f2fd;
+    color: #ed34e0;
+    padding: 1px 1px;
+    border-radius: 3px;
+    font-weight: bold;
+    border: 1px solid #bbdefb;
+}
+
+.date.active {
+    position: relative; 
+    cursor: pointer;
+    background-color: #e3f2fd;
+    color: #4a4aea;
+    padding: 1px 1px;
+    border-radius: 3px;
+    font-weight: bold;
+    border: 1px solid #bbdefb;
+}
+
+.cit.active {
+    position: relative; 
+    cursor: pointer;
+    background-color: #e3f2fd;
+    color: #327720;
+    padding: 1px 1px;
+    border-radius: 3px;
+    font-weight: bold;
+    border: 1px solid #bbdefb;
+}
+
+.ref.active {
+    position: relative; 
+    cursor: pointer;
+    background-color: #e3f2fd;
+    color: #8532ab;
+    padding: 1px 1px;
+    border-radius: 3px;
+    font-weight: bold;
+    border: 1px solid #bbdefb;
+}
+
+
+.reg.hidden, .orig.hidden, .expan.hidden, .abbr.hidden {
+    display: none !important;
+}
+
+.dati {
+    display: none;
+    position: absolute;
+    top: 100%; 
+    left: 0;
+    background-color: #f8f9fa;
+    color: #212529;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 10px 15px;
+    margin-top: 4px;
+    width: max-content;
+    max-width: 300px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+}
+
+
+.persName.active:hover .dati, .placeName.active:hover .dati,  .orgName.active:hover .dati, 
+.title.active:hover .dati, .term.active:hover .dati, .num.active:hover .dati,
+ .date.active:hover .dati, .cit.active:hover .dati, .ref.active:hover .dati {
+    display: block;
+}
+
+/* Nascondi tooltip dei num dentro ref se num non è attivo */
+.ref.active:hover .num:not(.active) .dati {
+    display: none !important;
+}
+
+.dati strong {
+    color: #0056b3;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .header-logo {
+        max-width: 200px;
+    }
+}
+
+
+@media (max-width: 480px) {
+    .header-logo {
+        max-width: 150px;
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 60px;
+    }
+    
+    .main-content {
+        margin-left: 60px;
+    }
+    
+    .sidebar-btn {
+        padding: 10px 5px;
+    }
+    
+    .sidebar-btn span {
+        font-size: 8px;
+    }
+}
